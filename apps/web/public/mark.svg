@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Imran Hair Studio">
-  <rect x=".5" y=".5" width="63" height="63" rx="15" fill="#1c1917" stroke="#ad9175"/>
-  <path fill="#fff6e8" d="M8 43C24 37 14 11 46 8 25 15 37 39 8 43Z"/>
-  <path fill="#e6ac78" d="M11 51C38 42 24 19 53 13 36 22 47 48 11 51Z"/>
-  <path fill="#fff6e8" d="M24 56C48 48 39 30 56 22 46 33 57 53 24 56Z"/>
+  <rect width="64" height="64" rx="15" fill="#222222"/>
+  <path fill="#f8f7f4" d="M12 10h24v3c-5 0-7 1-7 7v24c0 6 2 7 9 7v3H12v-3c7 0 9-1 9-7V20c0-6-2-7-9-7z"/>
+  <g transform="translate(1 -1) rotate(42 35 34)" stroke="#222222" stroke-width="2" stroke-linejoin="round">
+    <path fill="#b8c9b4" d="M25 48Q32 38 33 32L46 7Q46 22 39 34L30 51Z"/>
+    <path fill="#f8f7f4" d="M41 49L32 35Q26 23 25 8L39 34L46 46Z"/>
+    <g fill="#222222" stroke="#b8c9b4" stroke-width="3.6">
+      <circle cx="27" cy="49" r="5.2"/>
+      <circle cx="43" cy="48" r="5.2"/>
+    </g>
+    <circle cx="35.5" cy="34" r="1.55" fill="#222222" stroke="none"/>
+  </g>
 </svg>
