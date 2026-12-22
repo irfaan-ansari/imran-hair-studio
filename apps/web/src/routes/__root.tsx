@@ -1,19 +1,20 @@
-import { StudioMotion } from "../components/studio/motion"
+import { STUDIO_DATA } from "@/data/studio-data"
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 
 import appCss from "@workspace/ui/globals.css?url"
+import { StudioLayout } from "@/components/layout/studio-layout"
+import { NotFoundPage } from "@/components/layout/not-found"
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
         name: "theme-color",
-        content: "#f3f3f2",
+        content: "#f8f7f4",
       },
       {
         name: "description",
-        content:
-          "Haircuts, colour and styling at Imran Hair Studio, Mithanpura Chowk, Muzaffarpur. Call or request an appointment on WhatsApp.",
+        content: STUDIO_DATA.PAGES.HOME.DESCRIPTION,
       },
       {
         charSet: "utf-8",
@@ -23,35 +24,34 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Imran Hair Studio | Unisex Salon in Muzaffarpur",
+        title: STUDIO_DATA.PAGES.HOME.TITLE,
       },
     ],
     links: [
       { rel: "manifest", href: "/manifest.json" },
-      { rel: "icon", href: "/mark.svg" },
+      { rel: "icon", href: STUDIO_DATA.BUSINESS.LOGO },
       {
         rel: "stylesheet",
         href: appCss,
       },
     ],
   }),
-  notFoundComponent: () => (
-    <main className="container mx-auto p-4 pt-16">
-      <h1>404</h1>
-      <p>The requested page could not be found.</p>
-    </main>
-  ),
+  notFoundComponent: NotFoundPage,
   shellComponent: RootDocument,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="motion-safe:scroll-smooth">
+    <html
+      lang="en"
+      className="scroll-pb-24 motion-safe:scroll-smooth md:scroll-pb-0"
+    >
       <head>
         <HeadContent />
       </head>
-      <body className="bg-[#f3f3f2] text-neutral-900">
-        <StudioMotion>{children}</StudioMotion>
+      <body className="bg-[#f8f7f4] text-[#181818] [--primary-foreground:#ffffff] [--primary:#181818] [--ring:#788577] max-md:pb-24">
+        <StudioLayout>{children}</StudioLayout>
+
         <Scripts />
       </body>
     </html>

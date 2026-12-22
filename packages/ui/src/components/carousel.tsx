@@ -74,7 +74,11 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.target instanceof Element && event.target.closest("header"))
+      if (
+        event.target instanceof Element &&
+        (event.target.closest('header, [role="slider"]') ||
+          event.target.closest('[data-slot="carousel"]') !== event.currentTarget)
+      )
         return
       if (event.key === "ArrowLeft") {
         event.preventDefault()
