@@ -2,13 +2,12 @@
 export const STUDIO_DATA = {
   BUSINESS: {
     NAME: "Imran Hair Studio",
-    WORDMARK: "Imran",
-    WORDMARK_SUBTITLE: "Hair Studio",
+    WORDMARK_SUBTITLE: "Unisex Salon",
     INTERIOR_ALT:
       "Teal styling chairs and illuminated mirrors inside Imran Hair Studio",
     INTRO: "Imran Hair Studio is a unisex salon at Mithanpura Chowk in Muzaffarpur.",
     INTRO_DETAIL:
-      "We’re here for your regular trim, a change of colour or bridal makeup. If you’re unsure what to choose, your stylist can talk you through a few options.",
+      "Want layers you can still tie back for work? Show us how you tie your hair. We can leave the front layers long enough to reach your ponytail.",
     STREET: "Mithanpura Chowk",
     CITY: "Muzaffarpur",
     REGION: "Bihar",
@@ -68,7 +67,7 @@ export const STUDIO_DATA = {
       HREF: "/#reviews",
       LABEL: "Client testimonials",
     },
-    { HREF: "/about#stories", LABEL: "Client stories" },
+    { HREF: "/about#stories", LABEL: "Haircut and colour ideas" },
     {
       HREF: "/#finder",
       LABEL: "Service finder",
@@ -129,13 +128,13 @@ export const STUDIO_DATA = {
     {
       ICON: "PRICE" as const,
       TITLE: "Service menu",
-      DETAIL: "See prices and timings",
+      DETAIL: "Check estimated prices",
       HREF: "/pricing",
     },
     {
       ICON: "WHATSAPP" as const,
       TITLE: "WhatsApp booking",
-      DETAIL: "Pick a date and time",
+      DETAIL: "Request a date and time",
       HREF: "#appointment",
     },
   ],
@@ -163,12 +162,12 @@ export const STUDIO_DATA = {
       },
     ],
     INTRO:
-      "If you’re thinking about a fringe, Imran can show you where it would sit once your hair dries. He’ll suggest a length that suits your natural texture and explain how to style it as it grows out.",
+      "Imran starts by asking what you like about your hair and what gives you trouble at home. Thinking about a fringe? He’ll show you where it’s likely to sit when your hair dries and how to style it as it grows out.",
   },
   REVIEWS: {
-    TITLE: "Client testimonials",
-    INTRO: "From the first wash after a haircut to the moment your wedding photos arrive, it’s the little details that stay with you.",
-    WRITE: "Write a review",
+    TITLE: "How did your visit go?",
+    INTRO: "How did your layers sit after the first wash? Did your makeup last through the reception? A few words on Google can help someone else decide what to book.",
+    WRITE: "Review us on Google",
     TESTIMONIALS: [
       {
         name: "Anjali S.",
@@ -221,27 +220,27 @@ export const STUDIO_DATA = {
   ],
   BOOKING: {
     FINDER_DESCRIPTION:
-      "We’ll confirm your appointment on WhatsApp.",
+      "Choose a service and your preferred time. Prices and timings are estimates. Send the message on WhatsApp and wait for us to confirm your booking.",
     BANNER_LINES: ["When can", "you come in?"],
     DEFAULT_SERVICE: "a salon appointment",
     REQUEST: "I’d like to book",
     AVAILABILITY: "What times are available?",
-    BANNER_IMAGE: "/images/editorial/hero-cutting.jpg",
+    BANNER_IMAGE: "/images/editorial/booking-tools.webp",
   },
   PRICING: {
     ALL_CATEGORIES: "All categories",
     NOTICE:
-      "Prices and times are illustrative. Ask the studio for a confirmed quote before booking.",
+      "Use these sample prices and timings to compare services. Ask for an estimate before you book. We’ll confirm the final price at the studio after your consultation.",
     SEARCH: "Search haircuts, balayage, bridal makeup…",
   },
   CATEGORIES: [
     {
-      NAME: "Female Hair Services",
+      NAME: "Women’s haircuts & treatments",
       SLUG: "female-hair",
       IMAGE: "/images/work/curtain-bangs.webp",
       GOAL: "Women’s hair",
       GUIDANCE:
-        "Tell us how much length you want to keep. For smoothing treatments, include your hair length and any previous colour or chemical treatments.",
+        "Want more movement but hate losing length? Ask about layers. If you’re deciding between keratin and smoothening, tell us how much wave you want to keep, your hair length and any past colour or chemical treatments.",
       ITEMS: [
         {
           NAME: "Haircut",
@@ -358,12 +357,12 @@ export const STUDIO_DATA = {
       ],
     },
     {
-      NAME: "Female Skin Services",
+      NAME: "Women’s facials & waxing",
       SLUG: "female-skin",
       IMAGE: "/images/editorial/womens-skin.webp",
       GOAL: "Women’s skin care",
       GUIDANCE:
-        "Mention your skin preferences and any upcoming event. For waxing, specify which areas you’d like included in the quote.",
+        "A cleanup takes less time than a facial. A facial also includes a massage and a mask chosen for your skin. Tell us about your preferences and any upcoming event. For a waxing estimate, list the areas you want covered.",
       ITEMS: [
         {
           NAME: "Face De-Tan",
@@ -416,12 +415,12 @@ export const STUDIO_DATA = {
       ],
     },
     {
-      NAME: "Makeup Services",
+      NAME: "Bridal & party makeup",
       SLUG: "makeup",
       IMAGE: "/images/editorial/makeup.webp",
       GOAL: "Makeup",
       GUIDANCE:
-        "Share your event date, outfit and the time you need to be ready. Ask whether hairstyling, lashes and draping are included in your quote.",
+        "For a daytime engagement or an evening reception, share your outfit and event date. Tell us when you need to be ready so we can suggest a start time. Ask whether your quote includes hair, lashes and draping.",
       ITEMS: [
         {
           NAME: "Party Makeup",
@@ -450,12 +449,12 @@ export const STUDIO_DATA = {
       ],
     },
     {
-      NAME: "Hair Coloring Services",
+      NAME: "Hair colour & highlights",
       SLUG: "hair-coloring",
       IMAGE: "/images/work/ribbon-highlights.webp",
-      GOAL: "Hair color",
+      GOAL: "Hair colour",
       GUIDANCE:
-        "Your stylist can suggest shades that work with your current colour. Let us know if you’ve used dye or henna so we can explain what’s possible and estimate the cost.",
+        "Want lighter ends but like your natural roots? Ask about balayage. If you only need to cover new growth, a root touch-up may be enough. Tell us about past dye or henna so we can suggest shades and estimate the cost.",
       ITEMS: [
         {
           NAME: "Global Hair Color",
@@ -508,12 +507,12 @@ export const STUDIO_DATA = {
       ],
     },
     {
-      NAME: "Male Hair Services",
+      NAME: "Men’s haircuts & beard styling",
       SLUG: "male-hair",
       IMAGE: "/images/work/quiff.webp",
       GOAL: "Men’s hair & beard",
       GUIDANCE:
-        "For a taper, tell us where you want the fade to start. If you’re adding a beard trim, ask for a combined estimate.",
+        "For a subtle change, ask for a taper around the ears and neckline. For a fade, show us how high you want the short sides to go. Adding a beard trim? Ask for the total time and cost.",
       ITEMS: [
         {
           NAME: "Haircut",
@@ -574,12 +573,12 @@ export const STUDIO_DATA = {
       ],
     },
     {
-      NAME: "Male Skin Services",
+      NAME: "Men’s facials & skin care",
       SLUG: "male-skin",
       IMAGE: "/images/editorial/mens-skin.webp",
       GOAL: "Men’s skin care",
       GUIDANCE:
-        "Choosing between a cleanup and a facial? Ask which steps are included and how much time to set aside.",
+        "A cleanup takes about half an hour, so you can pair it with a haircut. A facial includes a massage and a mask. If you’ve just shaved off your beard and noticed a tan line, ask about a de-tan treatment.",
       ITEMS: [
         {
           NAME: "De-Tan",
@@ -720,7 +719,7 @@ export const STUDIO_DATA = {
   },
   AFTERCARE: [
     {
-      TITLE: "Keep your shape",
+      TITLE: "Style your fringe",
       TEXT: "Dry your fringe and face-framing layers first. Direct the roots with your fingers while the hair is still damp.",
     },
     {
@@ -733,30 +732,40 @@ export const STUDIO_DATA = {
     },
   ],
   PREPARATION: [
-    "Think about what you like about your current cut or colour and what you’d change.",
-    "Think about how much time you want to spend styling your hair each morning.",
+    "If you have a photo, bring it along. Tell us what you’d keep about your current cut or colour and what you’d change.",
+    "Tell us how much time you have for styling on a typical morning.",
     "For colour appointments, note when you last used dye, bleach or henna.",
   ],
   FAQ: [
     {
-      QUESTION: "How will I know my appointment is confirmed?",
+      QUESTION: "What if I don’t know which haircut to ask for?",
+      ANSWER:
+        "Bring a photo and point out what you like about it. If you want a fade, for example, show us how short you like the sides. We can suggest where to start the fade and how much length to leave on top.",
+    },
+    {
+      QUESTION: "I want lighter hair. Will I need frequent root touch-ups?",
+      ANSWER:
+        "It depends on where the lighter colour starts. With balayage, we blend lighter strands into your own colour at different heights. That softens the line as your roots grow out, so you can go longer between visits.",
+    },
+    {
+      QUESTION: "When is my appointment confirmed?",
       ANSWER:
         "Send us the service you want and your preferred date and time on ",
       LINK: "WHATSAPP",
       SUFFIX:
-        ". Please wait for our confirmation before you head to the studio.",
+        ". Your appointment is confirmed once we reply with an agreed time.",
     },
     {
       QUESTION: "How much will my appointment cost?",
       ANSWER: "Call ",
       LINK: "PHONE",
       SUFFIX:
-        " for an estimate. If you’re booking colour, tell us how long your hair is and which shade you have in mind.",
+        " for a quote before you book. For hair colour, tell us your hair length, the shade you’d like and whether you’ve used dye or henna. That helps us work out what’s possible and what it may cost.",
     },
     {
       QUESTION: "How long will my appointment take?",
       ANSWER:
-        "You’ll find an estimated time next to each service on our pricing page. How long it takes depends on your hair, so let us know when you book if you need to leave by a certain time.",
+        "Check the pricing page for an estimate. Timing depends on your hair. If you’re booking bridal or party makeup, tell us when you need to be ready so we can suggest a start time.",
     },
     {
       QUESTION: "How do I change my appointment?",
@@ -768,19 +777,19 @@ export const STUDIO_DATA = {
     HOME: {
       TITLE: "Imran Hair Studio | Unisex Salon in Muzaffarpur",
       DESCRIPTION:
-        "Haircuts, colour and styling at Imran Hair Studio, Mithanpura Chowk, Muzaffarpur. Call or request an appointment on WhatsApp.",
+        "Book a haircut, balayage, beard trim or bridal makeup at Imran Hair Studio, Mithanpura Chowk, Muzaffarpur. Open daily 9 AM to 9 PM. Ask for a quote on WhatsApp.",
     },
     ABOUT: {
       TITLE: "About Imran Hair Studio | Mithanpura Chowk, Muzaffarpur",
       DESCRIPTION:
-        "Meet the team, plan your first salon visit and find hair care tips, directions and contact details for Imran Hair Studio.",
-      HEADING: "Inside the studio",
+        "Meet Imran, founder of Imran Hair Studio in Muzaffarpur. See how he plans a haircut, compare styles and get directions to Mithanpura Chowk.",
+      HEADING: "Inside Imran Hair Studio",
     },
     GALLERY: {
-      TITLE: "Style gallery | Imran Hair Studio, Muzaffarpur",
+      TITLE: "Haircut & hair colour ideas | Imran Hair Studio, Muzaffarpur",
       DESCRIPTION:
-        "Explore haircuts, colour, styling and makeup ideas for your next visit to Imran Hair Studio in Mithanpura Chowk.",
-      HEADING: "Style gallery",
+        "Compare curtain bangs, fades and balayage, or find a makeup look for your next event. Open a photo to ask Imran Hair Studio about that style on WhatsApp.",
+      HEADING: "Hair & makeup ideas",
       IMAGE: "/images/editorial/gallery-waves.jpg",
     },
     PRIVACY: {
@@ -788,12 +797,12 @@ export const STUDIO_DATA = {
       DESCRIPTION:
         "How Imran Hair Studio handles appointment enquiries, contact details and embedded Google services.",
       HEADING: "Privacy policy",
-      UPDATED: "22 December 2026",
+      UPDATED: "24 December 2026",
     },
     PRICING: {
-      TITLE: "Salon services & estimates in Muzaffarpur | Imran Hair Studio",
+      TITLE: "Salon prices in Muzaffarpur | Imran Hair Studio",
       DESCRIPTION:
-        "Compare haircuts, colouring, skincare and makeup at Mithanpura Chowk. Ask the studio for a current price and appointment length.",
+        "Compare estimated prices and appointment times for haircuts, colour, facials and bridal makeup at Imran Hair Studio in Mithanpura Chowk, Muzaffarpur.",
       HEADING: "Services & pricing",
       IMAGE: "/images/editorial/pricing.jpg",
     },
@@ -802,7 +811,7 @@ export const STUDIO_DATA = {
       DESCRIPTION:
         "Appointment requests, estimates, cancellations and service terms for Imran Hair Studio in Muzaffarpur.",
       HEADING: "Terms and conditions",
-      UPDATED: "22 December 2026",
+      UPDATED: "24 December 2026",
     },
   },
 }

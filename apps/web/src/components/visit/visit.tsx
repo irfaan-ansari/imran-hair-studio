@@ -19,7 +19,7 @@ export function Visit() {
         </span>
       </a>
       <div>
-        Opening hours <span>{STUDIO_DATA.BUSINESS.HOURS}</span>
+        Open every day <span>{STUDIO_DATA.BUSINESS.HOURS}</span>
       </div>
       <a href={phoneLink}>
         Call the studio <span>{STUDIO_DATA.BUSINESS.PHONE}</span>

@@ -1,5 +1,5 @@
 export const heading =
-  "text-[8vw] md:text-[min(3.55vw,60px)] font-[550] tracking-[-0.065em] leading-[1.03]"
+  "text-[8vw] md:text-[min(3.55vw,60px)] tracking-[-.035em] leading-[1.1]"
 export const pill =
   "mt-[1.6em] flex h-auto w-fit items-center gap-[1em] rounded-full border-0 bg-primary py-[.35em] pr-[.35em] pl-[1.25em] text-[1em] leading-[1.2] text-white"
 export const circle =

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/offers")({
       {
         name: "description",
         content:
-          "Check salon offers, appointment dates and prices at Imran Hair Studio in Mithanpura Chowk.",
+          "Check hair spa offers for women and men at Imran Hair Studio in Muzaffarpur. See which visit dates qualify and how to request a time on WhatsApp.",
       },
     ],
   }),
@@ -67,8 +67,9 @@ function OffersPage() {
                     Save &#8377;{savings} on a hair spa
                   </h2>
                   <p className="mt-4 leading-relaxed">
-                    Give your hair some extra care this winter. Choose your hair
-                    spa below, then pick an appointment date during the offer.
+                    If your ends tangle after a wash, deep conditioning can make
+                    them easier to comb through. Choose a hair spa and a visit
+                    date within the offer period.
                   </p>
                   <div className="my-6 divide-y divide-neutral-200 border-y border-neutral-200">
                     {spaChoices.map((choice) => (
@@ -106,8 +107,9 @@ function OffersPage() {
                     ))}
                   </div>
                   <p className="text-sm leading-relaxed text-neutral-600">
-                    The discount applies to visits during the dates above. We’ll
-                    confirm your time and final price on WhatsApp.
+                    Your visit must fall within the dates above. We’ll confirm your
+                    time and share an estimate on WhatsApp. We’ll confirm the
+                    final price at the studio.
                   </p>
                 </>
               )}
@@ -115,7 +117,7 @@ function OffersPage() {
                 to="/pricing"
                 className="mt-5 inline-block underline underline-offset-4"
               >
-                View all service prices
+                Compare service prices
               </Link>
             </div>
           </section>
@@ -129,10 +131,10 @@ function OffersPage() {
 function OfferDetails({ expired }: { expired: boolean }) {
   const questions = [
     [
-      "Which date counts for a discount?",
+      "Can I book now and visit after the offer ends?",
       expired
-        ? "The winter hair spa offer has ended. Check the pricing page for current starting prices."
-        : `Your appointment date counts. Book a visit from ${offerDates}, including both dates. Sending a request during that period for a later visit won’t qualify.`,
+        ? "The winter hair spa offer has ended. Check the pricing page for estimates or ask us about the next offer."
+        : `The discount only applies to visits from ${offerDates}, including both dates. Sending a request during that period for a later visit won’t qualify.`,
     ],
     [
       "Can I add a haircut?",
@@ -143,7 +145,7 @@ function OfferDetails({ expired }: { expired: boolean }) {
       "Reply in the same WhatsApp chat with your original time and the date you’d prefer. We’ll check the new slot and whether the offer still applies.",
     ],
     [
-      "How do I know my booking went through?",
+      "When is my appointment confirmed?",
       "Your appointment is booked once the studio confirms your date and time on WhatsApp.",
     ],
   ] as const
@@ -151,7 +153,7 @@ function OfferDetails({ expired }: { expired: boolean }) {
     <>
       <section className={panel + " items-center bg-[#222222] text-white"}>
         <div>
-          <h2 className={heading}>What’s in a hair spa?</h2>
+          <h2 className={heading}>What does a hair spa include?</h2>
           <p className="mt-4 max-w-[44ch] leading-relaxed text-white/80">
             Both sessions include a scalp massage and conditioning through the
             lengths and ends. If your ends feel dry or tend to tangle, point
@@ -215,7 +217,7 @@ function OfferDetails({ expired }: { expired: boolean }) {
           search={true}
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm text-white"
         >
-          Go to booking form{" "}
+          Request a hair spa{" "}
           <RiArrowRightUpLine aria-hidden="true" className="size-4" />
         </Link>
       </section>

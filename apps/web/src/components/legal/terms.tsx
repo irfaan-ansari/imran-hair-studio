@@ -10,16 +10,16 @@ export function TermsPage() {
       updated={STUDIO_DATA.PAGES.TERMS.UPDATED}
     >
       <p className="text-sm leading-relaxed text-neutral-600 md:text-base">
-        These terms cover appointments and use of the {NAME} website at{" "}
+        These terms cover our website and appointments at {NAME},{" "}
         {STUDIO_DATA.BUSINESS.STREET}, {STUDIO_DATA.BUSINESS.CITY}. By requesting
         an appointment or visiting the studio, you agree to them.
       </p>
 
       <LegalSection title="Booking and confirmation">
         <p>
-          Appointment requests sent through this website or by phone are
-          requests, not confirmed bookings. A slot is only confirmed once the
-          studio replies on WhatsApp or by phone to agree on a date and time.
+          When you request an appointment online or by phone, please wait
+          for our reply. Your booking is confirmed only when we agree on a
+          date and time with you on WhatsApp or by phone.
         </p>
         <p>
           Studio hours are {HOURS}. Requests sent outside these hours are
@@ -54,7 +54,7 @@ export function TermsPage() {
 
       <LegalSection title="Payments">
         <p>
-          Payment is settled directly at the studio. This website does not take
+          You pay at the studio. This website does not take
           online payments or collect card details.
         </p>
       </LegalSection>
@@ -62,7 +62,7 @@ export function TermsPage() {
       <LegalSection title="Website content">
         <p>
           Service descriptions, photos and estimates are for guidance. We may
-          update the website, prices and these terms at any time; the version
+          update the website, prices and these terms at any time. The version
           shown here with the date above applies to your visit.
         </p>
       </LegalSection>

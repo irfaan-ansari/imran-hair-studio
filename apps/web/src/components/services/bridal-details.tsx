@@ -53,7 +53,7 @@ const questions = [
   ],
   [
     "How do I confirm my date?",
-    "Include the time you need to be ready in the booking notes. Your slot is booked once the studio confirms it.",
+    "Put your ready time in the booking notes and send the WhatsApp message. Your date is booked when we confirm it.",
   ],
 ]
 
@@ -68,11 +68,11 @@ function TimingPlanner({ select }: { select: (choice: Choice) => void }) {
   return (
     <section className={panel + " items-center bg-[#eee9e1]"}>
       <div>
-        <h2 className={heading}>When do you need to be ready?</h2>
+        <h2 className={heading}>When should your makeup start?</h2>
         <p className="mt-4 max-w-[40ch] leading-relaxed">
-          Work back from your first photo or ceremony. Set aside time for
-          dressing, travel and any hair appointments before you choose your
-          makeup finish time.
+          Enter the time you need your makeup finished. If photos start at
+          6 pm and you need an hour for hair, dressing and travel, choose
+          5 pm. We’ll suggest when to start.
         </p>
       </div>
       <div className="grid min-w-0 gap-4 rounded-2xl bg-white p-5 md:p-7">
@@ -128,8 +128,8 @@ function TimingPlanner({ select }: { select: (choice: Choice) => void }) {
               </p>
               <p className="mt-1 text-sm text-neutral-600">
                 Allow about {look.service.MINUTES} minutes for makeup. This
-                estimate uses hourly start times. Choose an available date and
-                time in the booking form.
+                estimate rounds back to the hour. Request your preferred date
+                and time below. We’ll check availability on WhatsApp.
               </p>
               <Link
                 to="."
@@ -157,15 +157,15 @@ export function BridalDetails({
   return (
     <>
       <section className={panel + " items-start bg-[#222222] text-white"}>
-        <h2 className={heading}>Our approach</h2>
+        <h2 className={heading}>A look that feels like you</h2>
         <div className="max-w-[50ch] leading-relaxed">
           <p className="text-xl leading-snug tracking-tight md:text-3xl">
-            What’s the one thing you’d keep from your everyday makeup?
+            Do you always wear kajal, even on days you skip everything else?
           </p>
           <p className="mt-4 text-white/80">
-            It might be the way you line your eyes or the shade of lipstick you
-            always carry. We start there. Then we look at your outfit and the
-            light you’ll be in, from a daytime ceremony to an evening reception.
+            Show us how you line your eyes or bring your favourite lipstick.
+            We can keep that part of your everyday look and choose the rest
+            around your outfit and the lighting at your venue.
           </p>
         </div>
       </section>

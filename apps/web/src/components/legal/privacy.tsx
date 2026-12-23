@@ -12,17 +12,16 @@ export function PrivacyPage() {
       updated={STUDIO_DATA.PAGES.PRIVACY.UPDATED}
     >
       <p className="text-sm leading-relaxed text-neutral-600 md:text-base">
-        This policy explains what information {NAME} receives when you use this
-        website or contact the studio. We keep it simple: we only use what you
-        choose to share with us.
+        When you contact {NAME}, we use the details you share to answer
+        questions and manage your appointments.
       </p>
 
       <LegalSection title="What we collect">
         <p>
-          The website has no account, newsletter signup or contact form that
-          stores your details. When you call or message us on WhatsApp, we
-          receive the phone number, name and message you choose to send, so we
-          can reply and confirm your appointment.
+          You don’t need an account to book. The website has no newsletter
+          signup and doesn’t store your booking form details. The form prepares
+          a WhatsApp message for you to send. When you call or send a message,
+          we receive your phone number and any name or details you share.
         </p>
       </LegalSection>
 
@@ -35,9 +34,9 @@ export function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Embedded and third-party services">
+      <LegalSection title="Google Maps and WhatsApp">
         <p>
-          The footer embeds a Google Maps view, and the site links to our Google
+          The site displays Google Maps and links to our Google
           Maps listing and reviews. When you load or open these, Google may set
           cookies or collect usage data under{" "}
           <a
@@ -52,11 +51,11 @@ export function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Retention and your choices">
+      <LegalSection title="How to ask us to delete your messages">
         <p>
           Appointment messages stay in the studio's phone and WhatsApp
           conversation so we can keep track of bookings. You can ask us at any
-          time to delete your conversation or stop contacting you; reach us at{" "}
+          time to delete your conversation or stop contacting you. Contact us at{" "}
           {PHONE} or in person at the studio.
         </p>
       </LegalSection>

@@ -95,7 +95,7 @@ function PhotoCarousel({ photos, startIndex }: GalleryProps) {
           }
           className="pointer-events-auto h-11 rounded-lg bg-[#f8f7f4] px-5 text-[#222222] hover:bg-white"
         >
-          Book on WhatsApp{" "}
+          Ask about this look on WhatsApp{" "}
           <RiArrowRightUpLine aria-hidden="true" className="size-[1.1em]" />
         </Button>
       </div>

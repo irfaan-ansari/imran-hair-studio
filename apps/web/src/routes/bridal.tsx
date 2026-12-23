@@ -16,7 +16,7 @@ export const Route = createFileRoute("/bridal")({
       {
         name: "description",
         content:
-          "Compare bridal, engagement and party makeup prices and timings at Mithanpura Chowk. Request your wedding date on WhatsApp.",
+          "Plan your bridal makeup in Muzaffarpur. Compare estimates for wedding, engagement and party makeup, work out a start time and check your date on WhatsApp.",
       },
     ],
   }),
@@ -43,12 +43,12 @@ function BridalPage() {
               className="h-60 w-full rounded-3xl object-cover lg:h-full lg:max-h-[640px]"
             />
             <div>
-              <h2 className={heading}>Makeup for your wedding</h2>
+              <h2 className={heading}>Which function are you getting ready for?</h2>
               <p className="mt-4 max-w-[54ch] leading-relaxed">
-                Tell us what you’re wearing and how you usually do your makeup.
-                Your makeup artist can suggest colours that suit your outfit
-                and jewellery, then help you choose how much coverage feels
-                comfortable.
+                A morning ceremony in daylight and an evening reception under
+                stage lights can call for different shades. Show us your outfit
+                and jewellery, and tell us how much coverage you usually wear.
+                We’ll help you choose colours for the light you’ll be in.
               </p>
               <div className="my-6 divide-y divide-neutral-300 border-y border-neutral-300">
                 {looks.map((look) => (
@@ -82,7 +82,7 @@ function BridalPage() {
                 ))}
               </div>
               <p className="text-sm leading-relaxed text-neutral-600">
-                We confirm the final price and timing on WhatsApp.
+                Ask us on WhatsApp for a time and an estimate that includes any extras. We’ll confirm the final price at the studio.
               </p>
             </div>
           </section>

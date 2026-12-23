@@ -32,7 +32,7 @@ export function LegalPage({
             />
             Home
           </Link>
-          <h1 className="mt-5 text-5xl tracking-[-.065em] md:text-7xl">
+          <h1 className="mt-5 text-5xl tracking-[-.035em] md:text-7xl">
             {title}
           </h1>
           <p className="mt-4 text-sm text-neutral-300">

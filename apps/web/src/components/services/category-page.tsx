@@ -34,7 +34,7 @@ export function CategoryPage({ category }: { category: Category }) {
             All services
           </Link>
           <h1
-            className="mt-5 max-w-[11ch] text-5xl leading-[.98] font-[550] tracking-tighter md:text-[min(6vw,96px)]"
+            className="mt-5 max-w-[11ch] text-5xl leading-[1.05] tracking-[-.035em] md:text-[min(6vw,96px)]"
             aria-label={category.NAME}
           >
             <span className="-mb-1 block overflow-hidden pb-1">
@@ -46,7 +46,7 @@ export function CategoryPage({ category }: { category: Category }) {
       <main>
         <section className="mx-auto max-w-[1160px] py-10 max-md:px-3 md:w-[90.8%] md:py-[5%]">
           <h2 className="mb-6 text-3xl tracking-tighter md:text-5xl">
-            Plan your visit
+            Choosing a service
           </h2>
           <p className="mb-5 max-w-[65ch] leading-relaxed text-neutral-600">
             {category.GUIDANCE}
@@ -55,7 +55,7 @@ export function CategoryPage({ category }: { category: Category }) {
             to="/pricing"
             className="mb-8 inline-block underline underline-offset-4"
           >
-            Compare all services{" "}
+            Compare prices and appointment times{" "}
             <RiArrowRightUpLine
               aria-hidden="true"
               className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"

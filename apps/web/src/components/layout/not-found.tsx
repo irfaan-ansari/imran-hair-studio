@@ -27,7 +27,7 @@ export function NotFoundPage() {
         >
           404
         </p>
-        <h1 className="mt-2 text-4xl leading-tight tracking-[-.055em] md:text-6xl">
+        <h1 className="mt-2 text-4xl leading-tight tracking-[-.035em] md:text-6xl">
           This page isn&apos;t here.
         </h1>
         <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-neutral-300 md:text-base">

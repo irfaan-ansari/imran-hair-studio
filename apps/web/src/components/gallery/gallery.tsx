@@ -23,10 +23,10 @@ export function Gallery() {
     <section id="looks" className="px-3 py-9 md:px-[4.6%] md:py-[6%]">
       <Carousel
         opts={{ align: "start", loop: true }}
-        aria-label="Style inspiration"
+        aria-label="Haircut and colour ideas"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className={heading}>Style inspiration</h2>
+          <h2 className={heading}>Haircut & colour ideas</h2>
           <div className="flex gap-1">
             <CarouselPrevious
               className={cn(arrow, "size-10")}

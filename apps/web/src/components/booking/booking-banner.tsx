@@ -14,7 +14,7 @@ export function BookingBanner() {
           STUDIO_DATA.BOOKING.BANNER_IMAGE +
           ")",
       }}
-      className="mx-(--page-inset) rounded-2xl bg-cover bg-center p-[10%] text-center text-white md:rounded-[1.65vw]"
+      className="mx-(--page-inset) mb-8 rounded-2xl bg-cover bg-center p-[10%] text-center text-white md:mb-16 md:rounded-[1.65vw]"
     >
       <h2 className={heading}>
         {STUDIO_DATA.BOOKING.BANNER_LINES[0]}
@@ -26,7 +26,7 @@ export function BookingBanner() {
         render={<a href={book()} target="_blank" rel="noopener noreferrer" />}
         className={cn(pill, "mx-auto bg-white text-black hover:bg-white")}
       >
-        Book on WhatsApp{" "}
+        Check times on WhatsApp{" "}
         <span className={circle}>
           <RiArrowRightUpLine
             aria-hidden="true"

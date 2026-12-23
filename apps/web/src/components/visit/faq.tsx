@@ -16,7 +16,7 @@ const faqItem =
 export function Faq() {
   return (
     <section id="faq" className={cn(split, "items-start pb-0 md:pb-0")}>
-      <h2 className={heading}>Common questions</h2>
+      <h2 className={heading}>Before you book</h2>
       <Accordion
         multiple
         className="rounded-none border-0 [&_p]:mt-[1em] [&_p]:max-w-[48ch] [&_p]:text-neutral-600"

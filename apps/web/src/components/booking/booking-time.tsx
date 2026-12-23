@@ -285,7 +285,7 @@ export function BookingTime({ choice }: { choice: Choice }) {
                 maxLength={500}
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                placeholder="Stylist preference, hair goals or special requests"
+                placeholder="Tell us what you’d like to change or when you need to be ready."
                 className="w-full resize-y rounded-xl border border-input bg-[#f8f7f4] p-3 text-base leading-relaxed placeholder:text-neutral-500 focus-visible:ring-2 focus-visible:ring-ring"
               />
               {isInvalid && (

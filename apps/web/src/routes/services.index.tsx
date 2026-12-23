@@ -14,7 +14,7 @@ export const Route = createFileRoute("/services/")({
       {
         name: "description",
         content:
-          "Explore haircuts, beard styling, colour, skin care and bridal makeup at Imran Hair Studio in Mithanpura Chowk. Compare starting prices and book a visit.",
+          "Compare haircuts, beard trims, hair colour, facials and bridal makeup at Imran Hair Studio in Muzaffarpur. See estimated prices and request a time.",
       },
     ],
   }),
@@ -25,36 +25,36 @@ const chapters = [
   {
     id: "cuts",
     label: "Cuts & care",
-    title: "How do you wear your hair most days?",
+    title: "What would you change about your cut?",
     story:
-      "If you tie it up for work, show us where the shorter pieces slip out. If you wear it loose, let us see where it falls. That helps us decide where the first layer should sit or how close to take the sides.",
+      "Maybe your ends feel heavy, or the sides stick out a week after a trim. Show us where it happens. We can talk through how much weight to take out and where to keep the length.",
     groups: ["female-hair", "male-hair"],
     image: "/images/work/curtain-bangs.webp",
   },
   {
     id: "colour",
     label: "Colour",
-    title: "A little light around the face.",
+    title: "Highlights, balayage or a root touch-up?",
     story:
-      "A few brighter strands can bring out the shape of a cut. For a softer grow-out, ask about balayage. If you love your current shade and just want the roots to match, start with a touch-up.",
+      "A few highlights can brighten the hair around your face. Balayage blends lighter strands into your own colour so the roots grow out more softly. To match new growth to your current shade, choose a root touch-up.",
     groups: ["hair-coloring"],
     image: "/images/work/ribbon-highlights.webp",
   },
   {
     id: "skin",
     label: "Skin care",
-    title: "Leave a little time for your skin.",
+    title: "Cleanup or facial?",
     story:
-      "A cleanup can fit into the same visit as a haircut. If you’re planning a facial before a wedding, tell us the date and how your skin usually reacts so we can plan the timing together.",
+      "A cleanup focuses on cleansing and exfoliation and can fit alongside a haircut. A facial adds a massage and a mask. If you’re planning a facial before a wedding, tell us the date and how your skin usually reacts so we can plan the timing together.",
     groups: ["female-skin", "male-skin"],
     image: "/images/editorial/womens-skin.webp",
   },
   {
     id: "makeup",
     label: "Makeup",
-    title: "What time do you need to be ready?",
+    title: "Bridal, engagement and party makeup",
     story:
-      "Tell us when the ceremony or photos start. We’ll work backwards from there and suggest when to come in, allowing time for you to get dressed.",
+      "If your photographer arrives before the ceremony, give us the earlier time. We’ll suggest when to start your makeup so you have time to dress before the first photo.",
     groups: ["makeup"],
     image: "/images/editorial/makeup.webp",
   },
@@ -64,7 +64,7 @@ function ServicesPage() {
   const [choice, setChoice] = useState<Choice>(menu[0])
   return (
     <StudioPage
-      title="Services"
+      title="Salon services"
       image="/images/editorial/services-banner.png"
       imagePosition="object-[60%_center]"
     >
@@ -139,7 +139,7 @@ function ServicesPage() {
                             {category.GOAL}
                           </span>
                           <span className="flex items-center gap-3 text-sm whitespace-nowrap">
-                            From ₹
+                            Est. from ₹
                             {Math.min(
                               ...category.ITEMS.map((item) => item.PRICE_INR)
                             ).toLocaleString("en-IN")}
