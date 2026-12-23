@@ -1,3 +1,5 @@
+import { useBookingLink, StudioLink } from "@/components/shared/studio-link"
+import { Link } from "@tanstack/react-router"
 import { STUDIO_DATA } from "@/data/studio-data"
 import {
   RiArrowDownLine,
@@ -8,15 +10,12 @@ import {
   RiPhoneLine,
 } from "@workspace/ui/components/icons"
 import { Button } from "@workspace/ui/components/button"
-import {
-  maps,
-  book,
-  directions,
-  phoneLink,
-  address,
-} from "@/lib/studio-links"
+import { maps, book, directions, phoneLink, address } from "@/lib/studio-links"
 import { cn } from "@workspace/ui/lib/utils"
-import { OpeningHours, OpeningHoursStatus } from "@/components/shared/opening-hours"
+import {
+  OpeningHours,
+  OpeningHoursStatus,
+} from "@/components/shared/opening-hours"
 import { StudioLogo } from "./studio-logo"
 
 const footerLink =
@@ -28,6 +27,7 @@ const contactAction =
 const external = { target: "_blank", rel: "noopener noreferrer" }
 
 export function StudioFooter() {
+  const bookingLink = useBookingLink()
   return (
     <footer className="border-t border-neutral-200 bg-[#f2f0eb] px-[var(--page-inset)] pt-10 pb-28 md:pt-[5%] md:pb-[2%] [&_a]:underline-offset-4">
       <div className="grid gap-9 md:grid-cols-2 md:gap-8 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr]">
@@ -37,34 +37,50 @@ export function StudioFooter() {
             <a href={maps} {...external} className={footerLink}>
               <RiMapPinLine aria-hidden="true" className="size-4 shrink-0" />
               {address}
-              <RiArrowRightUpLine aria-hidden="true" className="size-4 shrink-0" />
+              <RiArrowRightUpLine
+                aria-hidden="true"
+                className="size-4 shrink-0"
+              />
             </a>
           </address>
           <a href={directions} {...external} className={footerLink}>
             Get directions
-            <RiArrowRightUpLine aria-hidden="true" className="size-4 shrink-0" />
+            <RiArrowRightUpLine
+              aria-hidden="true"
+              className="size-4 shrink-0"
+            />
           </a>
 
           <h2 className="mt-2 text-sm font-medium text-neutral-500">Contact</h2>
-          <div className="grid w-full max-w-sm grid-cols-2 gap-2">
-            <a href={phoneLink} className={contactAction}>
+          <div className="flex w-full max-w-sm flex-wrap gap-2">
+            <a
+              href={phoneLink}
+              className={cn(contactAction, "grow whitespace-nowrap")}
+            >
               <RiPhoneLine aria-hidden="true" className="size-4 shrink-0" />
               Call {STUDIO_DATA.BUSINESS.PHONE}
             </a>
-            <a href={book()} {...external} className={contactAction}>
+            <a
+              href={book()}
+              {...external}
+              className={cn(contactAction, "grow whitespace-nowrap")}
+            >
               <RiWhatsappLine aria-hidden="true" className="size-4 shrink-0" />
               WhatsApp
             </a>
-            <a
-              href="#appointment"
+            <Link
+              {...bookingLink}
               className={cn(
                 contactAction,
-                "col-span-2 border-primary bg-primary text-white hover:bg-neutral-800"
+                "basis-full border-primary bg-primary text-white hover:bg-neutral-800"
               )}
             >
               Book appointment
-              <RiArrowRightUpLine aria-hidden="true" className="size-4 shrink-0" />
-            </a>
+              <RiArrowRightUpLine
+                aria-hidden="true"
+                className="size-4 shrink-0"
+              />
+            </Link>
           </div>
         </div>
 
@@ -73,11 +89,13 @@ export function StudioFooter() {
           className="col-span-full grid grid-cols-2 gap-x-6 gap-y-8 md:col-span-2"
         >
           <div className="flex flex-col items-start gap-1">
-            <h2 className="mb-2 text-sm font-medium text-neutral-500">Explore</h2>
+            <h2 className="mb-2 text-sm font-medium text-neutral-500">
+              Explore
+            </h2>
             {STUDIO_DATA.FOOTER_LINKS.slice(0, 6).map(({ HREF, LABEL }) => (
-              <a href={HREF} key={HREF} className={footerLink}>
+              <StudioLink href={HREF} key={HREF} className={footerLink}>
                 {LABEL}
-              </a>
+              </StudioLink>
             ))}
           </div>
           <div className="flex flex-col items-start gap-1">
@@ -85,9 +103,9 @@ export function StudioFooter() {
               Plan your visit
             </h2>
             {STUDIO_DATA.FOOTER_LINKS.slice(6).map(({ HREF, LABEL }) => (
-              <a href={HREF} key={HREF} className={footerLink}>
+              <StudioLink href={HREF} key={HREF} className={footerLink}>
                 {LABEL}
-              </a>
+              </StudioLink>
             ))}
           </div>
         </nav>
@@ -112,17 +130,20 @@ export function StudioFooter() {
         <span>
           © {new Date().getFullYear()} {STUDIO_DATA.BUSINESS.NAME}
         </span>
-        <nav aria-label="Legal and navigation" className="flex flex-wrap items-center gap-x-5">
-          <a href="/terms" className={footerLink}>
+        <nav
+          aria-label="Legal and navigation"
+          className="flex flex-wrap items-center gap-x-5"
+        >
+          <Link to="/terms" className={footerLink}>
             Terms
-          </a>
-          <a href="/privacy" className={footerLink}>
+          </Link>
+          <Link to="/privacy" className={footerLink}>
             Privacy
-          </a>
-          <a href="#home" className={footerLink}>
+          </Link>
+          <Link to="." hash="home" search={true} className={footerLink}>
             Back to top
             <RiArrowUpLine aria-hidden="true" className="size-4 shrink-0" />
-          </a>
+          </Link>
         </nav>
       </div>
 
@@ -151,7 +172,7 @@ export function StudioFooter() {
         </Button>
         <Button
           nativeButton={false}
-          render={<a href="/pricing" />}
+          render={<Link to="/pricing" />}
           variant="ghost"
           className="h-11 gap-1.5 text-white hover:bg-white/10 hover:text-white"
         >
@@ -159,7 +180,7 @@ export function StudioFooter() {
         </Button>
         <Button
           nativeButton={false}
-          render={<a href="#appointment" />}
+          render={<Link {...bookingLink} />}
           variant="secondary"
           className="h-11 gap-1.5 bg-[#f8f7f4] text-black"
         >

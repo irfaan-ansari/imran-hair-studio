@@ -1,11 +1,12 @@
+import { useBookingLink } from "@/components/shared/studio-link"
 import { STUDIO_DATA } from "@/data/studio-data"
 import {
   RiArrowRightUpLine,
   RiCloseLine,
   RiMenuLine,
 } from "@workspace/ui/components/icons"
-import { useRouterState } from "@tanstack/react-router"
-import { useState } from "react"
+import { Link, useRouterState } from "@tanstack/react-router"
+import { useEffect, useState } from "react"
 import { Button } from "@workspace/ui/components/button"
 import {
   Popover,
@@ -44,7 +45,16 @@ function isActive(pathname: string, hash: string, href: string) {
 }
 
 export function StudioHeader() {
+  const bookingLink = useBookingLink()
   const [menu, setMenu] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+
   const { pathname, hash } = useRouterState({
     select: (s) => s.location,
   })
@@ -57,11 +67,8 @@ export function StudioHeader() {
           <NavigationMenuItem key={href}>
             <NavigationMenuLink
               aria-current={active ? "page" : undefined}
-              className={cn(
-                navLink,
-                active ? activeNavLink : inactiveNavLink
-              )}
-              href={href}
+              className={cn(navLink, active ? activeNavLink : inactiveNavLink)}
+              render={<Link to={href} />}
               onClick={() => setMenu(false)}
             >
               {item}
@@ -73,7 +80,12 @@ export function StudioHeader() {
   )
 
   return (
-    <header className="relative z-10 flex items-center justify-between gap-2 px-[4.6%] py-4 text-[length:calc(var(--studio-size)*0.9)] leading-[1.2] tracking-[-.035em] min-[401px]:gap-[1.4em] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:justify-items-start lg:py-[1.5%]">
+    <header
+      className={cn(
+        "sticky top-0 z-40 -mb-[var(--header-height)] flex h-[var(--header-height)] items-center justify-between gap-2 px-[4.6%] py-4 text-[length:calc(var(--studio-size)*0.9)] leading-[1.2] tracking-[-.035em] text-white transition-colors duration-200 min-[401px]:gap-[1.4em] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:justify-items-start lg:py-[1.5%]",
+        scrolled && "bg-neutral-950/95 shadow-sm backdrop-blur-md"
+      )}
+    >
       <StudioLogo />
       <NavigationMenu className="hidden lg:flex" aria-label="Main">
         {links}
@@ -103,18 +115,18 @@ export function StudioHeader() {
             {navigation.map(({ HREF: href, LABEL: item }) => {
               const active = isActive(pathname, hash, href)
               return (
-                <a
+                <Link
                   key={href}
-                  href={href}
+                  to={href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMenu(false)}
                   className={cn(
-                    "rounded-xl px-4 py-3 text-white/75 transition-colors duration-150 hover:bg-white/15 hover:text-white focus-visible:bg-white/15 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60",
+                    "rounded-xl px-4 py-3 text-white/75 transition-colors duration-150 hover:bg-white/15 hover:text-white focus-visible:bg-white/15 focus-visible:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none focus-visible:ring-inset",
                     active && "bg-white/15 text-white"
                   )}
                 >
                   {item}
-                </a>
+                </Link>
               )
             })}
           </nav>
@@ -122,7 +134,7 @@ export function StudioHeader() {
       </Popover>
       <Button
         nativeButton={false}
-        render={<a href="#appointment" />}
+        render={<Link {...bookingLink} />}
         className="justify-self-end rounded-lg bg-[#f8f7f4] px-[.8em] text-[#222222] transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[401px]:px-[1.25em]"
         onClick={() => setMenu(false)}
       >

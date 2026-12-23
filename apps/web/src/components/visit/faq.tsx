@@ -29,7 +29,11 @@ export function Faq() {
             <AccordionContent className="pb-0">
               <p>
                 {ANSWER}
-                {LINK === "WHATSAPP" && <a href={book()}>WhatsApp</a>}
+                {LINK === "WHATSAPP" && (
+                  <a href={book()} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                )}
                 {LINK === "PHONE" && (
                   <a href={phoneLink}>{STUDIO_DATA.BUSINESS.PHONE}</a>
                 )}

@@ -84,16 +84,18 @@ export function MeetArtist() {
           {STUDIO_DATA.ARTIST.NAME}
         </h3>
         <p className="mt-2 text-lg tracking-tight">{STUDIO_DATA.ARTIST.ROLE}</p>
-        <p className={copy}>
-          {STUDIO_DATA.ARTIST.INTRO}
-        </p>
+        <p className={copy}>{STUDIO_DATA.ARTIST.INTRO}</p>
         {STUDIO_DATA.ARTIST.CREDENTIALS && (
           <p className={copy}>{STUDIO_DATA.ARTIST.CREDENTIALS}</p>
         )}
         <Button
           nativeButton={false}
           render={
-            <a href={book("an appointment with " + STUDIO_DATA.ARTIST.NAME)} />
+            <a
+              href={book("an appointment with " + STUDIO_DATA.ARTIST.NAME)}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
           }
           className="mt-6 h-12 px-5"
         >

@@ -1,3 +1,4 @@
+import { StudioLink } from "@/components/shared/studio-link"
 import { heading } from "@/components/shared/styles"
 import {
   RiArrowRightUpLine,
@@ -23,7 +24,7 @@ const reasons = [
     icon: RiPaletteLine,
     title: "A little inspiration",
     detail:
-      "Browse cuts and colours in our gallery. Show us the fringe, fade or shade you’d like to try.",
+      "See how different cuts and colours look in our gallery. Your stylist can suggest which ones would work with your hair.",
     href: "/gallery",
   },
   {
@@ -70,7 +71,7 @@ export function WhyChooseUs() {
       <ul className="grid gap-px border-t border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
         {reasons.map(({ icon: Icon, title, detail, href }) => (
           <li key={title} className="bg-[#203d35]">
-            <a
+            <StudioLink
               href={href}
               className="group block h-full p-6 transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#e6d7ac] md:p-8 xl:p-10"
             >
@@ -89,7 +90,7 @@ export function WhyChooseUs() {
               <p className="mt-2 max-w-[40ch] leading-relaxed text-white/80">
                 {detail}
               </p>
-            </a>
+            </StudioLink>
           </li>
         ))}
       </ul>

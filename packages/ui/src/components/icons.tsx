@@ -2,6 +2,7 @@ export {
   RiArrowDownLine,
   RiArrowLeftLine,
   RiArrowRightDownLine,
+  RiArrowRightLine,
   RiArrowRightUpLine,
   RiArrowUpLine,
   RiCalendarLine,

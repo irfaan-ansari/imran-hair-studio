@@ -1,4 +1,4 @@
-﻿import { createFileRoute } from "@tanstack/react-router"
+﻿import { Link, createFileRoute } from "@tanstack/react-router"
 import { StudioPage } from "@/components/layout/page"
 import { ServiceFinder } from "@/components/booking/service-finder"
 import { heading, panel, split } from "@/components/shared/styles"
@@ -52,6 +52,8 @@ function OffersPage() {
                   <a
                     className="mt-6 inline-block underline underline-offset-4"
                     href={whatsapp("Are there any upcoming salon offers?")}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     Ask about upcoming offers
                   </a>
@@ -70,9 +72,11 @@ function OffersPage() {
                   </p>
                   <div className="my-6 divide-y divide-neutral-200 border-y border-neutral-200">
                     {spaChoices.map((choice) => (
-                      <a
+                      <Link
                         key={choice.category.SLUG}
-                        href="#appointment"
+                        to="."
+                        hash="appointment"
+                        search={true}
                         onClick={() => select(choice)}
                         className="flex items-center justify-between gap-3 py-5"
                       >
@@ -98,7 +102,7 @@ function OffersPage() {
                             className="size-4"
                           />
                         </span>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                   <p className="text-sm leading-relaxed text-neutral-600">
@@ -107,12 +111,12 @@ function OffersPage() {
                   </p>
                 </>
               )}
-              <a
-                href="/pricing"
+              <Link
+                to="/pricing"
                 className="mt-5 inline-block underline underline-offset-4"
               >
                 View all service prices
-              </a>
+              </Link>
             </div>
           </section>
           <OfferDetails expired={expired} />
@@ -140,7 +144,7 @@ function OfferDetails({ expired }: { expired: boolean }) {
     ],
     [
       "How do I know my booking went through?",
-      "Send the message that opens in WhatsApp. Your appointment is booked once the studio replies to confirm your date and time.",
+      "Your appointment is booked once the studio confirms your date and time on WhatsApp.",
     ],
   ] as const
   return (
@@ -156,9 +160,10 @@ function OfferDetails({ expired }: { expired: boolean }) {
         </div>
         <div className="divide-y divide-white/20 border-y border-white/20">
           {spaChoices.map(({ category, service }) => (
-            <a
+            <Link
               key={category.SLUG}
-              href={"/services/" + category.SLUG}
+              to="/services/$category"
+              params={{ category: category.SLUG }}
               className="flex items-center justify-between gap-3 py-5"
             >
               <span>
@@ -168,7 +173,7 @@ function OfferDetails({ expired }: { expired: boolean }) {
                 {service.MINUTES} min{" "}
                 <RiArrowRightUpLine aria-hidden="true" className="size-5" />
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -204,13 +209,15 @@ function OfferDetails({ expired }: { expired: boolean }) {
             </li>
           ))}
         </ol>
-        <a
-          href="#appointment"
+        <Link
+          to="."
+          hash="appointment"
+          search={true}
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm text-white"
         >
           Go to booking form{" "}
           <RiArrowRightUpLine aria-hidden="true" className="size-4" />
-        </a>
+        </Link>
       </section>
       <section className={split + " items-start"}>
         <h2 className={heading}>Questions about offers</h2>

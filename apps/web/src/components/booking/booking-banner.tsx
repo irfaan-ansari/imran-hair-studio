@@ -23,7 +23,7 @@ export function BookingBanner() {
       </h2>
       <Button
         nativeButton={false}
-        render={<a href={book()} />}
+        render={<a href={book()} target="_blank" rel="noopener noreferrer" />}
         className={cn(pill, "mx-auto bg-white text-black hover:bg-white")}
       >
         Book on WhatsApp{" "}

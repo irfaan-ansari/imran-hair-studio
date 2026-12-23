@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { STUDIO_DATA } from "@/data/studio-data"
 import { RiArrowRightUpLine } from "@workspace/ui/components/icons"
 import { Button } from "@workspace/ui/components/button"
@@ -36,17 +37,30 @@ export function AboutStudio() {
             {STUDIO_DATA.BUSINESS.NAME} · {STUDIO_DATA.BUSINESS.CITY},{" "}
             {STUDIO_DATA.BUSINESS.REGION}
           </span>
-          <Button
-            nativeButton={false}
-            render={<a href="/about" />}
-            variant="outline"
-          >
-            Plan your visit{" "}
-            <RiArrowRightUpLine
-              aria-hidden="true"
-              className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"
-            />
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              nativeButton={false}
+              render={<Link to="/about" />}
+              variant="ghost"
+            >
+              Read more
+              <RiArrowRightUpLine
+                aria-hidden="true"
+                className="size-[1.1em] shrink-0"
+              />
+            </Button>
+            <Button
+              nativeButton={false}
+              render={<Link to="." hash="appointment" search={true} />}
+              variant="outline"
+            >
+              Plan your visit{" "}
+              <RiArrowRightUpLine
+                aria-hidden="true"
+                className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"
+              />
+            </Button>
+          </div>
         </figcaption>
       </figure>
     </section>

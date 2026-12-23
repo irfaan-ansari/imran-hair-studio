@@ -13,4 +13,4 @@ export const split =
   "grid gap-6 px-3 py-9 md:grid-cols-[1fr_1.2fr] md:gap-[7%] md:px-[4.6%] md:py-[6%]"
 
 export const serviceThumbnail =
-  "size-24 shrink-0 -translate-x-5 -rotate-5 rounded-xl object-cover object-[center_30%] shadow-lg ring-2 ring-white group-hover/service:translate-x-0 group-hover/service:rotate-0 group-hover/service:shadow-sm motion-safe:transition-[translate,rotate,box-shadow] motion-safe:duration-300 motion-safe:ease-out sm:size-36 lg:size-40 sm:rounded-2xl md:-translate-x-8"
+  "size-24 shrink-0 -rotate-5 rounded-xl object-cover object-[center_30%] shadow-lg ring-2 ring-white group-hover/service:rotate-0 group-hover/service:shadow-sm motion-safe:transition-[rotate,box-shadow] motion-safe:duration-300 motion-safe:ease-out sm:size-36 lg:size-40 sm:rounded-2xl"

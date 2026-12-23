@@ -8,12 +8,12 @@ export const STUDIO_DATA = {
       "Teal styling chairs and illuminated mirrors inside Imran Hair Studio",
     INTRO: "Imran Hair Studio is a unisex salon at Mithanpura Chowk in Muzaffarpur.",
     INTRO_DETAIL:
-      "We’re here for your regular trim, a change of colour or bridal makeup. Bring a photo if you have a look in mind.",
+      "We’re here for your regular trim, a change of colour or bridal makeup. If you’re unsure what to choose, your stylist can talk you through a few options.",
     STREET: "Mithanpura Chowk",
     CITY: "Muzaffarpur",
     REGION: "Bihar",
     COUNTRY: "IN",
-    PHONE: "+91 99583 67688",
+    PHONE: "+91 91172 11351",
     HOURS: "9 AM – 9 PM",
     HOURS_BY_DAY: [
       { DAY: "Monday", OPEN: 9, CLOSE: 21 },
@@ -31,7 +31,7 @@ export const STUDIO_DATA = {
   },
   NAVIGATION: [
     {
-      HREF: "/#services",
+      HREF: "/services",
       LABEL: "Services",
     },
     { HREF: "/bridal", LABEL: "Bridal" },
@@ -57,7 +57,7 @@ export const STUDIO_DATA = {
     { HREF: "/bridal", LABEL: "Bridal" },
     { HREF: "/offers", LABEL: "Offers" },
     {
-      HREF: "/#services",
+      HREF: "/services",
       LABEL: "Services",
     },
     {
@@ -163,7 +163,7 @@ export const STUDIO_DATA = {
       },
     ],
     INTRO:
-      "Show Imran a photo of a cut or colour you like. Point out what caught your eye, whether it’s the length of the fringe or a few lighter strands around the face. He’ll talk you through how it’ll grow out and how to style it at home.",
+      "If you’re thinking about a fringe, Imran can show you where it would sit once your hair dries. He’ll suggest a length that suits your natural texture and explain how to style it as it grows out.",
   },
   REVIEWS: {
     TITLE: "Client testimonials",
@@ -221,9 +221,7 @@ export const STUDIO_DATA = {
   ],
   BOOKING: {
     FINDER_DESCRIPTION:
-      "Choose a service, then pick a date and time. Send your request on WhatsApp and we’ll reply to confirm.",
-    FORM_DESCRIPTION:
-      "Choose a service and your preferred date and time. Send the request on WhatsApp and wait for the studio to confirm a date and time.",
+      "We’ll confirm your appointment on WhatsApp.",
     BANNER_LINES: ["When can", "you come in?"],
     DEFAULT_SERVICE: "a salon appointment",
     REQUEST: "I’d like to book",
@@ -248,7 +246,7 @@ export const STUDIO_DATA = {
         {
           NAME: "Haircut",
           DESCRIPTION:
-            "Choose the length, outline and finish that work with your natural texture and daily routine.",
+            "We trim the ends or reshape your cut to suit the way your hair falls. If you wear a ponytail most days, we can leave the front long enough to tie back.",
           PRICE_INR: 499,
           MINUTES: 45,
           IMAGE: "/images/work/face-framing.webp",
@@ -256,7 +254,7 @@ export const STUDIO_DATA = {
         {
           NAME: "Layer Haircut",
           DESCRIPTION:
-            "Soft layers add movement while keeping the overall length.",
+            "Soft, blended layers take some weight out of the ends so your hair moves more freely. You can keep the length you’ve grown while giving the cut a lighter shape.",
           PRICE_INR: 599,
           MINUTES: 45,
           IMAGE: "/images/work/copper-layers.webp",
@@ -264,7 +262,7 @@ export const STUDIO_DATA = {
         {
           NAME: "Multi-Layer Haircut",
           DESCRIPTION:
-            "Several lengths create more separation and volume through the hair.",
+            "We cut layers at several lengths through the crown and sides. This gives thick hair more shape and helps waves stand out when they tend to fall flat under their own weight.",
           PRICE_INR: 699,
           MINUTES: 60,
           IMAGE: "/images/work/long-layers.webp",
@@ -272,7 +270,7 @@ export const STUDIO_DATA = {
         {
           NAME: "Butterfly Haircut",
           DESCRIPTION:
-            "Short face-framing layers blend into longer, sweeping ends.",
+            "Shorter layers sweep back from your face and blend into longer ends. A butterfly cut gives you the look of shorter hair at the front while keeping the length at the back.",
           PRICE_INR: 799,
           MINUTES: 60,
           IMAGE: "/images/work/butterfly-cut.webp",
@@ -280,37 +278,39 @@ export const STUDIO_DATA = {
         {
           NAME: "Step Haircut",
           DESCRIPTION:
-            "Distinct tiers create a defined shape with visible changes in length.",
+            "A step cut leaves a visible gap between each tier of hair. It gives long, thick hair a more defined outline, especially when you wear it loose.",
           PRICE_INR: 599,
           MINUTES: 45,
-          IMAGE: "/images/work/feathered-layers.webp",
+          IMAGE: "/images/services/step-cut.jpg",
         },
         {
           NAME: "Bob Haircut",
           DESCRIPTION:
-            "A tailored cut around the jaw or shoulders, with a blunt or textured edge.",
+            "A bob sits anywhere from your jaw to your shoulders. A blunt edge makes fine ends look fuller, while a little texture softens the outline.",
           PRICE_INR: 699,
           MINUTES: 60,
+          IMAGE: "/images/services/bob-cut.jpg",
         },
         {
           NAME: "Kids Haircut",
           DESCRIPTION:
-            "A trim or new shape for children, with an easy-to-maintain finish.",
+            "We trim your child’s fringe or reshape the whole cut around their usual routine. For school, we can keep hair out of their eyes and leave enough length for plaits.",
           PRICE_INR: 299,
           MINUTES: 30,
+          IMAGE: "/images/services/kids-cut.jpg",
         },
         {
           NAME: "Hair Spa",
           DESCRIPTION:
-            "A conditioning session with scalp massage and care for the lengths and ends.",
+            "A hair spa combines a scalp massage with deep conditioning for dry lengths and ends. If your hair tangles after washing, the extra conditioning can make it easier to comb through.",
           PRICE_INR: 799,
           MINUTES: 60,
-          IMAGE: "/images/editorial/care.webp",
+          IMAGE: "/images/services/womens-hair-spa.jpg",
         },
         {
           NAME: "Hair Smoothening",
           DESCRIPTION:
-            "Softens the look of frizz for a smoother, straighter finish.",
+            "Hair smoothening relaxes waves and reduces visible frizz for a straighter finish. It can save you time if you usually blow-dry your hair straight after every wash.",
           PRICE_INR: 2499,
           MINUTES: 150,
           IMAGE: "/images/work/sleek-lengths.jpg",
@@ -318,38 +318,42 @@ export const STUDIO_DATA = {
         {
           NAME: "Keratin Treatment",
           DESCRIPTION:
-            "A smoothing option for a softer finish with less visible frizz.",
+            "A keratin treatment smooths frizz and can make your hair easier to brush and blow-dry. If you want to keep some of your natural wave, tell us before we start.",
           PRICE_INR: 2999,
           MINUTES: 180,
+          IMAGE: "/images/services/womens-keratin.jpg",
         },
         {
           NAME: "Hair Botox",
           DESCRIPTION:
-            "A conditioning treatment for dry or rough lengths, with a focus on shine and softness.",
+            "Hair Botox is a deep conditioning treatment for rough, dry hair. It can soften brittle ends and bring back some shine after frequent heat styling.",
           PRICE_INR: 2999,
           MINUTES: 150,
+          IMAGE: "/images/services/womens-hair-botox.jpg",
         },
         {
           NAME: "Nanoplastia",
           DESCRIPTION:
-            "A smoothing and straightening service. Ask your stylist how it suits your hair and color history.",
+            "Nanoplastia smooths and straightens wavy or curly hair, which can cut down on daily flat ironing. Tell us about previous colour or chemical treatments so we can check whether it suits your hair.",
           PRICE_INR: 3999,
           MINUTES: 180,
+          IMAGE: "/images/services/nanoplastia.jpg",
         },
         {
           NAME: "Kera-Smoothening",
           DESCRIPTION:
-            "Combines smoothing and keratin care for a sleek finish.",
+            "Kera-smoothening combines hair smoothening with keratin care. If your hair tends to puff up as it dries, this combination can help it lie flatter and feel softer.",
           PRICE_INR: 3499,
           MINUTES: 180,
+          IMAGE: "/images/services/kera-smoothening.jpg",
         },
         {
           NAME: "Olaplex Treatment",
           DESCRIPTION:
-            "Bond care for hair that has been lightened, colored or heat styled.",
+            "Olaplex is a bond-building treatment for hair weakened by bleach, colour or heat styling. It can help reduce breakage if you’ve noticed short strands snapping off when you brush.",
           PRICE_INR: 1499,
           MINUTES: 60,
-          IMAGE: "/images/editorial/care.webp",
+          IMAGE: "/images/services/olaplex.jpg",
         },
       ],
     },
@@ -364,44 +368,50 @@ export const STUDIO_DATA = {
         {
           NAME: "Face De-Tan",
           DESCRIPTION:
-            "Facial care focused on the appearance of uneven tone after sun exposure.",
+            "This facial treatment focuses on patches of uneven tan after time in the sun. It can help your face look more even in tone, especially across the forehead and cheeks.",
           PRICE_INR: 399,
           MINUTES: 30,
+          IMAGE: "/images/services/womens-de-tan.jpg",
         },
         {
           NAME: "Face Cleanup",
           DESCRIPTION:
-            "A shorter skin care session focused on cleansing and gentle exfoliation.",
+            "We cleanse your face and gently exfoliate to lift away surface oil and dead skin. A cleanup is a shorter option when your skin feels rough or looks dull.",
           PRICE_INR: 499,
           MINUTES: 40,
+          IMAGE: "/images/services/womens-cleanup.jpg",
         },
         {
           NAME: "Facial",
           DESCRIPTION:
-            "A full session with cleansing, massage and a mask chosen for your skin.",
+            "We cleanse and massage your face, then apply a mask chosen for your skin. If your cheeks feel dry after washing, a hydrating mask can help them feel softer.",
           PRICE_INR: 999,
           MINUTES: 60,
+          IMAGE: "/images/services/womens-facial.jpg",
         },
         {
           NAME: "Advanced Facial",
           DESCRIPTION:
-            "A tailored facial for a specific goal, such as hydration or a more even-looking texture.",
+            "We tailor the facial to a specific concern, such as dry patches or uneven texture. That lets us focus on the areas where your skin feels tight or makeup tends to catch.",
           PRICE_INR: 1499,
           MINUTES: 75,
+          IMAGE: "/images/services/advanced-facial.jpg",
         },
         {
           NAME: "HydraFacial",
           DESCRIPTION:
-            "A device-assisted facial that combines cleansing, exfoliation and hydration.",
+            "A HydraFacial uses a handheld device to cleanse and exfoliate while applying hydrating serums. It can leave rough areas feeling smoother and dry skin feeling more comfortable.",
           PRICE_INR: 1999,
           MINUTES: 60,
+          IMAGE: "/images/services/hydrafacial.jpg",
         },
         {
           NAME: "Body Waxing",
           DESCRIPTION:
-            "Choose the areas you want waxed and ask about preparation before your appointment.",
+            "Waxing removes hair from the root, so the area usually stays smooth for longer than it does after shaving. Tell us which areas you want waxed for a price and preparation advice.",
           PRICE_INR: 499,
           MINUTES: 45,
+          IMAGE: "/images/services/waxing.jpg",
         },
       ],
     },
@@ -416,23 +426,26 @@ export const STUDIO_DATA = {
         {
           NAME: "Party Makeup",
           DESCRIPTION:
-            "Choose a natural glow or a more defined evening look to complement your outfit.",
+            "We match your makeup to your outfit and the occasion. You can keep the base light for a daytime party or choose more defined eyes for an evening reception.",
           PRICE_INR: 1499,
           MINUTES: 60,
+          IMAGE: "/images/services/party-makeup.jpg",
         },
         {
           NAME: "Engagement Makeup",
           DESCRIPTION:
-            "Coordinate your complexion, eyes and lip color with your outfit and event lighting.",
+            "For your engagement, we choose foundation, eye makeup and lip colour around your outfit and venue lighting. That helps the shades you like in the mirror come through in your photos.",
           PRICE_INR: 3999,
           MINUTES: 90,
+          IMAGE: "/images/services/engagement-makeup.jpg",
         },
         {
           NAME: "Bridal Makeup",
           DESCRIPTION:
-            "Plan your wedding look around your ceremony, jewelry and preferred coverage.",
+            "We plan your wedding makeup around your ceremony and jewellery. You choose how much coverage feels comfortable and which features you’d like to stand out in close-up photos.",
           PRICE_INR: 9999,
           MINUTES: 150,
+          IMAGE: "/images/services/bridal-makeup.jpg",
         },
       ],
     },
@@ -442,19 +455,20 @@ export const STUDIO_DATA = {
       IMAGE: "/images/work/ribbon-highlights.webp",
       GOAL: "Hair color",
       GUIDANCE:
-        "Send a daylight photo of your current colour and a reference shade. Mention previous dye or henna so your stylist can estimate the work involved.",
+        "Your stylist can suggest shades that work with your current colour. Let us know if you’ve used dye or henna so we can explain what’s possible and estimate the cost.",
       ITEMS: [
         {
           NAME: "Global Hair Color",
-          DESCRIPTION: "One all-over shade from roots to ends.",
+          DESCRIPTION:
+            "We apply one shade from roots to ends. All-over hair colour works well if you want a new shade throughout or want to even out colour that’s faded in places.",
           PRICE_INR: 1999,
           MINUTES: 120,
-          IMAGE: "/images/work/copper-layers.webp",
+          IMAGE: "/images/services/global-colour.jpg",
         },
         {
           NAME: "Hair Highlights",
           DESCRIPTION:
-            "Lighten selected strands to add contrast or frame the face.",
+            "We lighten selected strands so your base colour still shows through. A few highlights around the face can brighten the front, while highlights throughout bring out the shape of your layers.",
           PRICE_INR: 1499,
           MINUTES: 90,
           IMAGE: "/images/work/ribbon-highlights.webp",
@@ -462,32 +476,34 @@ export const STUDIO_DATA = {
         {
           NAME: "Global Hair Color + Highlights",
           DESCRIPTION:
-            "Pair a new base shade with lighter strands for extra dimension.",
+            "We change your overall hair colour and add lighter strands through it. You can try a new base shade and still see the contrast between individual waves or layers.",
           PRICE_INR: 3499,
           MINUTES: 180,
-          IMAGE: "/images/work/layered-blowout.webp",
+          IMAGE: "/images/services/global-highlights.jpg",
         },
         {
           NAME: "Balayage",
           DESCRIPTION:
-            "Hand-painted highlights create a soft blend with a natural-looking grow-out.",
+            "We paint highlights by hand, blending them into your base colour at different heights. The softer line at the roots makes regrowth less noticeable between appointments.",
           PRICE_INR: 3999,
           MINUTES: 180,
           IMAGE: "/images/work/balayage.webp",
         },
         {
           NAME: "Ombre Hair Color",
-          DESCRIPTION: "A gradual shift from deeper roots to lighter ends.",
+          DESCRIPTION:
+            "Ombré hair colour fades gradually from darker roots to lighter ends. It puts the biggest change near the tips, so you can keep the shade you like around your face.",
           PRICE_INR: 2999,
           MINUTES: 150,
-          IMAGE: "/images/work/soft-waves.webp",
+          IMAGE: "/images/services/ombre.jpg",
         },
         {
           NAME: "Root Touch-Up",
           DESCRIPTION:
-            "Refresh new growth to match the shade through your lengths.",
+            "We colour just the new growth to match the rest of your hair. A root touch-up blends visible greys or a contrasting root line while leaving the lengths alone.",
           PRICE_INR: 799,
           MINUTES: 60,
+          IMAGE: "/images/services/root-touch-up.jpg",
         },
       ],
     },
@@ -502,7 +518,7 @@ export const STUDIO_DATA = {
         {
           NAME: "Haircut",
           DESCRIPTION:
-            "Choose the length, outline and finish that work with your natural texture and daily routine.",
+            "We shape the back and sides and adjust the length on top to suit how you style it. Choose a taper for a subtle blend or a fade for a sharper contrast.",
           PRICE_INR: 199,
           MINUTES: 30,
           IMAGE: "/images/work/taper.webp",
@@ -510,7 +526,7 @@ export const STUDIO_DATA = {
         {
           NAME: "Beard Styling",
           DESCRIPTION:
-            "Shape the beard, blend the sides and define the cheek and neckline.",
+            "We trim your beard, blend the sides and tidy the cheek line and neckline. If you’re growing it out, we can keep the length at your chin while cleaning up the edges.",
           PRICE_INR: 149,
           MINUTES: 20,
           IMAGE: "/images/work/beard-shaping.webp",
@@ -518,39 +534,42 @@ export const STUDIO_DATA = {
         {
           NAME: "Shaving",
           DESCRIPTION:
-            "A close shave for a clean finish across the cheeks, chin and neck.",
+            "A close razor shave removes stubble from your cheeks, chin and neck. It gives you a smooth finish, including along the jaw where stray hairs can be hard to reach.",
           PRICE_INR: 99,
           MINUTES: 15,
+          IMAGE: "/images/services/shaving.jpg",
         },
         {
           NAME: "Hair Straightening",
           DESCRIPTION:
-            "A straighter finish for wavy or curly hair. Discuss previous chemical treatments with your stylist first.",
+            "Hair straightening relaxes waves or curls so longer sections sit flatter and are easier to comb into place. Let your stylist know about any previous chemical treatments first.",
           PRICE_INR: 999,
           MINUTES: 90,
-          IMAGE: "/images/work/side-swept.webp",
+          IMAGE: "/images/services/mens-straightening.jpg",
         },
         {
           NAME: "Keratin Treatment",
           DESCRIPTION:
-            "A smoothing option for a softer finish with less visible frizz.",
+            "Keratin helps smooth frizz through the longer hair on top. It can make a side part or swept-back style easier to manage when your hair puffs up as it dries.",
           PRICE_INR: 1499,
           MINUTES: 120,
+          IMAGE: "/images/services/mens-keratin.jpg",
         },
         {
           NAME: "Hair Botox",
           DESCRIPTION:
-            "A conditioning treatment for dry or rough lengths, with a focus on shine and softness.",
+            "Hair Botox conditions dry, coarse strands so they feel softer and look shinier. It’s useful if the longer hair on top feels rough after regular blow-drying.",
           PRICE_INR: 1499,
           MINUTES: 90,
+          IMAGE: "/images/services/mens-hair-botox.jpg",
         },
         {
           NAME: "Hair Spa",
           DESCRIPTION:
-            "A conditioning session with scalp massage and care for the lengths and ends.",
+            "A hair spa combines a scalp massage with conditioning through the ends. It can soften hair that feels stiff or dry and make it easier to style after washing.",
           PRICE_INR: 499,
           MINUTES: 45,
-          IMAGE: "/images/editorial/care.webp",
+          IMAGE: "/images/services/mens-hair-spa.jpg",
         },
       ],
     },
@@ -565,23 +584,26 @@ export const STUDIO_DATA = {
         {
           NAME: "De-Tan",
           DESCRIPTION:
-            "A face treatment focused on the appearance of uneven tone after sun exposure.",
+            "If you’ve shaved off a beard and noticed a tan line, a de-tan facial can help the exposed areas of your face look more even in tone.",
           PRICE_INR: 299,
           MINUTES: 25,
+          IMAGE: "/images/services/mens-de-tan.jpg",
         },
         {
           NAME: "Face Cleanup",
           DESCRIPTION:
-            "A shorter skin care session focused on cleansing and gentle exfoliation.",
+            "We wash away excess oil and gently exfoliate rough areas. A cleanup takes about half an hour, so you can fit it in alongside a haircut.",
           PRICE_INR: 399,
           MINUTES: 30,
+          IMAGE: "/images/services/mens-cleanup.jpg",
         },
         {
           NAME: "Facial",
           DESCRIPTION:
-            "A full session with cleansing, massage and a mask chosen for your skin.",
+            "A men’s facial includes cleansing, a face massage and a mask suited to your skin. If your cheeks feel dry but your forehead gets oily, we can choose products to suit each area.",
           PRICE_INR: 699,
           MINUTES: 60,
+          IMAGE: "/images/services/mens-facial.jpg",
         },
       ],
     },
@@ -711,7 +733,7 @@ export const STUDIO_DATA = {
     },
   ],
   PREPARATION: [
-    "Save a photo of a cut or shade you like. Pick out the details you want to keep.",
+    "Think about what you like about your current cut or colour and what you’d change.",
     "Think about how much time you want to spend styling your hair each morning.",
     "For colour appointments, note when you last used dye, bleach or henna.",
   ],
