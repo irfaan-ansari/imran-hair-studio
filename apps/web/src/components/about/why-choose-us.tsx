@@ -15,29 +15,29 @@ import { directions } from "@/lib/studio-links"
 const reasons = [
   {
     icon: RiScissorsLine,
-    title: "A cut that fits your routine",
+    title: "Decide how much to trim",
     detail:
-      "Tell us how you wear your hair on a busy morning. We’ll talk through the length and layers before we cut.",
+      "Show us where you want the ends to sit. We’ll agree on the length and where the layers should start before we cut.",
     href: "#meet-imran",
   },
   {
     icon: RiPaletteLine,
-    title: "A little inspiration",
+    title: "Bring a photo",
     detail:
-      "See how different cuts and colours look in our gallery. Your stylist can suggest which ones would work with your hair.",
+      "Like the fringe in one photo and the length in another? Show us both. We can explain how the cut would sit with your texture.",
     href: "/gallery",
   },
   {
     icon: RiPriceTag3Line,
-    title: "Prices you can check first",
+    title: "Plan your budget",
     detail:
-      "Compare starting prices and appointment lengths before you decide which service to book.",
+      "Compare estimated prices and timings. For colour, tell us your hair length and any past dye or henna so we can give you a closer estimate.",
     href: "/pricing",
   },
   {
     icon: RiTimeLine,
     title: "Evening and weekend visits",
-    detail: `We’re open every day, ${STUDIO_DATA.BUSINESS.HOURS}. Pick a start time that leaves enough room for your full appointment.`,
+    detail: `We’re open every day, ${STUDIO_DATA.BUSINESS.HOURS}. If you’re coming after work, ask how late you can start and still finish before closing.`,
     href: "#appointment",
   },
   {
@@ -66,7 +66,7 @@ export function WhyChooseUs() {
         id="why-choose-us"
         className={heading + " scroll-mt-16 px-5 py-9 text-center md:py-[4%]"}
       >
-        Why choose us?
+        Your first visit to Imran Hair Studio
       </h2>
       <ul className="grid gap-px border-t border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
         {reasons.map(({ icon: Icon, title, detail, href }) => (

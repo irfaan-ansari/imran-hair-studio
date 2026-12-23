@@ -29,7 +29,13 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "manifest", href: "/manifest.json" },
-      { rel: "icon", href: STUDIO_DATA.BUSINESS.LOGO },
+      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        sizes: "any",
+        href: STUDIO_DATA.BUSINESS.LOGO,
+      },
       {
         rel: "stylesheet",
         href: appCss,

@@ -43,7 +43,7 @@ export function AboutStudio() {
               render={<Link to="/about" />}
               variant="ghost"
             >
-              Read more
+              About the studio
               <RiArrowRightUpLine
                 aria-hidden="true"
                 className="size-[1.1em] shrink-0"
@@ -54,7 +54,7 @@ export function AboutStudio() {
               render={<Link to="." hash="appointment" search={true} />}
               variant="outline"
             >
-              Plan your visit{" "}
+              Request a time{" "}
               <RiArrowRightUpLine
                 aria-hidden="true"
                 className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"

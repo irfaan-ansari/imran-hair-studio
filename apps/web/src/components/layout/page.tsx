@@ -40,7 +40,7 @@ export function StudioPage({
           <p className="mb-3 text-sm">
             {STUDIO_DATA.BUSINESS.STREET} · {STUDIO_DATA.BUSINESS.CITY}
           </p>
-          <h1 className="text-5xl tracking-[-.065em] md:text-7xl">{title}</h1>
+          <h1 className="text-5xl tracking-[-.035em] md:text-7xl">{title}</h1>
         </div>
       </div>
       <main>

@@ -90,14 +90,25 @@ export function Hero() {
         ))}
       </CarouselContent>
       <h1
-        className="pointer-events-none absolute top-[22%] left-[4.6%] text-[min(10vw,max(54px,8svh))] leading-[.98] font-[550] tracking-tighter md:top-[19%] md:text-[min(5.5vw,92px)]"
+        className="pointer-events-none absolute top-[22%] left-[4.6%] font-sans text-[min(10vw,max(54px,8svh))] leading-[1.05] tracking-[-.035em] not-italic md:top-[19%] md:text-[min(5.5vw,92px)]"
         aria-label={STUDIO_DATA.HERO.LINES.join(" ")}
       >
-        {STUDIO_DATA.HERO.LINES.map((line) => (
-          <span key={line} className="-mb-1 block overflow-hidden pb-1">
-            <span className="block">{line}</span>
-          </span>
-        ))}
+        {STUDIO_DATA.HERO.LINES.map((line) =>
+          line === STUDIO_DATA.BUSINESS.NAME ? (
+            <span
+              key={line}
+              className="my-[.1em] block w-fit rounded-[.14em] bg-[#fbf8ef]"
+            >
+              <span className="block bg-linear-to-r from-[#321e18] via-[#a34d24] to-[#603324] bg-clip-text px-[.18em] py-[.1em] font-serif font-normal tracking-[-.055em] text-transparent not-italic forced-colors:text-[CanvasText]">
+                {line}
+              </span>
+            </span>
+          ) : (
+            <span key={line} className="-mb-1 block overflow-hidden pb-1">
+              {line}
+            </span>
+          )
+        )}
       </h1>
       <div
         className="pointer-events-none absolute -bottom-16 left-[6%] text-[min(14vw,235px)] tracking-tighter whitespace-nowrap opacity-45"
@@ -113,7 +124,7 @@ export function Hero() {
             alt=""
           />
           <span className="flex items-center gap-1 whitespace-nowrap">
-            Visit the studio
+            Inside the studio
             <RiArrowRightUpLine
               aria-hidden="true"
               className="size-5 shrink-0"

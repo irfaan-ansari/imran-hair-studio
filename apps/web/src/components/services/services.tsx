@@ -7,7 +7,7 @@ import { heading, circle } from "@/components/shared/styles"
 export function Services() {
   return (
     <section id="services" className="px-3 py-9 md:px-[4.6%] md:py-[6%]">
-      <h2 className={heading}>Our services</h2>
+      <h2 className={heading}>Services for women and men</h2>
       <div className="mt-6 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-3 md:gap-[1.5vw]">
         {STUDIO_DATA.CATEGORIES.map((category) => (
           <Link

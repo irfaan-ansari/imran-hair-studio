@@ -24,17 +24,17 @@ export const Route = createFileRoute("/services/$category")({
           {
             name: "description",
             content:
-              "Explore " +
+              "Compare prices for " +
               loaderData.NAME +
               " at " +
               STUDIO_DATA.BUSINESS.STREET +
               ", " +
               STUDIO_DATA.BUSINESS.CITY +
-              ". " +
+              ". Options include " +
               loaderData.ITEMS.slice(0, 3)
                 .map((item) => item.NAME)
                 .join(", ") +
-              " and more. Request a quote.",
+              ". Ask for an estimate.",
           },
         ]
       : [],

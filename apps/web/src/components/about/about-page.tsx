@@ -27,12 +27,12 @@ import { heading, split, copy } from "@/components/shared/styles"
 const stories = [
   ...STUDIO_DATA.TRANSFORMATIONS.map(({ SERVICE, BEFORE, AFTER }) => ({
     title: SERVICE,
-    text: "Look at the ends in these two photos. The waves give the hair a wider outline. With a smooth finish, the strands fall together and the line of the cut stands out.",
+    text: "Drag the slider to compare the ends. The waves give the hair more width. With a smoother finish, you can see the line of the cut more clearly.",
     images: [BEFORE, AFTER],
   })),
   {
     title: "Curtain bangs without losing length",
-    text: "A few shorter pieces around the face change how long hair sits. If you often tie your hair back, it’s worth deciding which strands you want to tuck behind your ears and which to leave loose.",
+    text: "You can keep the length at the back and cut just the pieces around your face. If you like to tuck them behind your ears, tell us before we trim them.",
     images: ["/images/work/curtain-bangs.webp"],
   },
   {
@@ -42,7 +42,7 @@ const stories = [
   },
   {
     title: "Ribbons of colour",
-    text: "The darker strands between the highlights make the lighter pieces stand out. Follow one of those ribbons of colour down to the ends and you’ll see how it brings out the movement in the hair.",
+    text: "See how the lighter strands follow each bend in the hair? Leaving darker hair between them helps the waves stand out without changing your whole base colour.",
     images: ["/images/work/ribbon-highlights.webp"],
   },
 ]
@@ -59,7 +59,7 @@ function ClientStories() {
       <Carousel
         className={split + " grid-cols-1 items-center"}
         setApi={setApi}
-        aria-label="Client stories"
+        aria-label="Haircut and colour ideas"
         opts={{
           loop: true,
           watchDrag: (_, event) =>
@@ -72,7 +72,7 @@ function ClientStories() {
       >
         <div className="max-md:px-2">
           <h2 id="stories-title" className={heading}>
-            Client stories
+            Haircut and colour ideas
           </h2>
           <div aria-live="polite" aria-atomic="true">
             <h3 className="mt-6 text-2xl tracking-tight">{story.title}</h3>
@@ -80,14 +80,14 @@ function ClientStories() {
           </div>
           <div className="mt-6 flex items-center gap-3">
             <CarouselPrevious
-              aria-label="Previous story"
+              aria-label="Previous look"
               className="static m-0 size-11 rounded-full bg-white text-black"
             />
             <span className="min-w-12 text-center text-sm tabular-nums">
               {index + 1} / {stories.length}
             </span>
             <CarouselNext
-              aria-label="Next story"
+              aria-label="Next look"
               className="static m-0 size-11 rounded-full bg-white text-black"
             />
           </div>
@@ -171,7 +171,7 @@ export function AboutPage() {
                 className="mt-6 inline-block underline underline-offset-4"
                 to="/pricing"
               >
-                View services and prices{" "}
+                Compare services and prices{" "}
                 <RiArrowRightUpLine
                   aria-hidden="true"
                   className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"

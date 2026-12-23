@@ -12,7 +12,7 @@ export function VisitPreparation() {
       )}
     >
       <img
-        className="h-[50vw] w-full rounded-3xl object-cover md:h-full md:min-h-[280px]"
+        className="h-[50vw] w-full rounded-3xl object-cover object-right md:h-full md:min-h-[280px]"
         src={STUDIO_DATA.BOOKING.BANNER_IMAGE}
         alt=""
         loading="lazy"

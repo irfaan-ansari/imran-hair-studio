@@ -22,7 +22,9 @@ export function ServiceFinder({ choice, onChoiceChange }: ChoiceProps) {
       )}
     >
       <div>
-        <h2 className={heading}>Book an appointment</h2>
+        <h2 className={heading}>
+          Ready for a new look? Choose your service.
+        </h2>
         <p className={copy}>{STUDIO_DATA.BOOKING.FINDER_DESCRIPTION}</p>
         <RadioGroup
           className="mt-[2em] flex flex-wrap gap-[.6em]"

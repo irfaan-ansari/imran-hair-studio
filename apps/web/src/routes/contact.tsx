@@ -26,11 +26,11 @@ export const Route = createFileRoute("/contact")({
   }),
   head: () => ({
     meta: [
-      { title: "Contact Imran Hair Studio | Muzaffarpur" },
+      { title: "Imran Hair Studio, Muzaffarpur | Contact & opening hours" },
       {
         name: "description",
         content:
-          "Call or message Imran Hair Studio, get directions to Mithanpura Chowk and request an appointment on WhatsApp.",
+          "Find Imran Hair Studio at Mithanpura Chowk, Muzaffarpur. Open daily from 9 AM to 9 PM. Call or message us on WhatsApp to check a time or ask for an estimate.",
       },
     ],
   }),
@@ -47,7 +47,7 @@ function ContactPage() {
     <StudioPage
       key={JSON.stringify([category, service])}
       initialChoice={initialChoice}
-      title="Contact us"
+      title="Contact & directions"
       bookingSection={ServiceFinder}
       image="/images/editorial/contact-banner.jpg"
       imagePosition="object-[72%_center] md:object-[center_58%]"
@@ -90,7 +90,7 @@ function ContactPage() {
               href={directions}
               className="mt-5 inline-flex items-center gap-1 underline underline-offset-4"
             >
-              Get directions{" "}
+              Open in Google Maps{" "}
               <RiArrowRightUpLine aria-hidden="true" className="size-4" />
             </a>
           </div>
