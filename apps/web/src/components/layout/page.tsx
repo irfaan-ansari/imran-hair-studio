@@ -1,21 +1,20 @@
 import { STUDIO_DATA } from "@/data/studio-data"
 import { useState, type ReactNode } from "react"
 import { type Choice } from "@/components/services/catalogue"
-import { StudioHeader } from "./studio-header"
-import { Appointment } from "@/components/booking/appointment"
+import type { ServiceFinder } from "@/components/booking/service-finder"
 
 export function StudioPage({
   title,
   image,
   imagePosition = "object-[center_36%]",
-  bookingSection: BookingSection = Appointment,
+  bookingSection: BookingSection,
   initialChoice,
   children,
 }: {
   title: string
   image: string
   imagePosition?: string
-  bookingSection?: typeof Appointment
+  bookingSection?: typeof ServiceFinder
   initialChoice?: Choice
   children: (select: (choice: Choice) => void) => ReactNode
 }) {
@@ -27,7 +26,7 @@ export function StudioPage({
   )
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-neutral-900 text-white">
+      <div className="relative isolate overflow-hidden bg-neutral-900 pt-[var(--header-height)] text-white">
         <img
           src={image}
           alt=""
@@ -37,7 +36,6 @@ export function StudioPage({
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-linear-to-b from-black/65 via-black/10 to-black/65"
         />
-        <StudioHeader />
         <div className="px-[4.6%] pt-24 pb-10 md:pt-[10%]">
           <p className="mb-3 text-sm">
             {STUDIO_DATA.BUSINESS.STREET} · {STUDIO_DATA.BUSINESS.CITY}
@@ -47,7 +45,9 @@ export function StudioPage({
       </div>
       <main>
         {children(select)}
-        <BookingSection choice={choice} onChoiceChange={select} />
+        {BookingSection && (
+          <BookingSection choice={choice} onChoiceChange={select} />
+        )}
       </main>
     </>
   )

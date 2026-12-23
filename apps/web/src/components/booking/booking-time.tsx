@@ -3,7 +3,6 @@ import { bookingDefaults, bookingSchema } from "./booking-schema"
 import { STUDIO_DATA } from "@/data/studio-data"
 import { spaOffer } from "@/lib/spa-offer"
 import { Input } from "@workspace/ui/components/input"
-import { rateLabel, type ChoiceProps } from "@/components/services/catalogue"
 import { Calendar } from "@workspace/ui/components/calendar"
 import {
   Popover,
@@ -22,59 +21,7 @@ import type { Choice } from "@/components/services/catalogue"
 import { whatsapp } from "@/lib/studio-links"
 import { useEffect, useState } from "react"
 import { Field, FieldLabel, FieldError } from "@workspace/ui/components/field"
-import { StudioSelect } from "@/components/shared/studio-select"
-import { heading, pill, circle, panel, copy } from "@/components/shared/styles"
-
-export function Appointment({ choice, onChoiceChange }: ChoiceProps) {
-  const { category, service } = choice
-  return (
-    <section id="appointment" className={cn(panel, "bg-white")}>
-      <div>
-        <h2 className={heading}>Book appointment</h2>
-        <p className={copy}>{STUDIO_DATA.BOOKING.FORM_DESCRIPTION}</p>
-        <div
-          className="mt-6 rounded-2xl bg-[#f8f7f4] p-5 leading-relaxed"
-          aria-live="polite"
-        >
-          <strong>{service.NAME}</strong>
-          <p>{rateLabel(choice)}</p>
-        </div>
-      </div>
-      <div className="grid min-w-0 grid-cols-2 gap-[1em]">
-        <Field className="col-span-full">
-          <FieldLabel htmlFor="booking-category">Category</FieldLabel>
-          <StudioSelect
-            id="booking-category"
-            label="Category"
-            value={category.NAME}
-            options={STUDIO_DATA.CATEGORIES.map((item) => item.NAME)}
-            onChange={(name) => {
-              const next = STUDIO_DATA.CATEGORIES.find(
-                (item) => item.NAME === name
-              )
-              if (next)
-                onChoiceChange({ category: next, service: next.ITEMS[0] })
-            }}
-          />
-        </Field>
-        <Field className="col-span-full">
-          <FieldLabel htmlFor="booking-service">Service</FieldLabel>
-          <StudioSelect
-            id="booking-service"
-            label="Service"
-            value={service.NAME}
-            options={category.ITEMS.map((item) => item.NAME)}
-            onChange={(value) => {
-              const next = category.ITEMS.find((item) => item.NAME === value)
-              if (next) onChoiceChange({ category, service: next })
-            }}
-          />
-        </Field>
-        <BookingTime choice={choice} />
-      </div>
-    </section>
-  )
-}
+import { pill, circle } from "@/components/shared/styles"
 
 const trigger =
   "flex h-12 w-full min-w-0 items-center gap-2 rounded-xl border border-input bg-[#f8f7f4] px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring"
@@ -121,7 +68,7 @@ export function BookingTime({ choice }: { choice: Choice }) {
         .filter(Boolean)
         .join("\n")
 
-      window.location.assign(whatsapp(message))
+      window.open(whatsapp(message), "_blank", "noopener,noreferrer")
     },
   })
   const date = useStore(form.store, (state) => state.values.date)

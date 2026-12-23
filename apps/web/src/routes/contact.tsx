@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { menu } from "@/components/services/catalogue"
 import { StudioPage } from "@/components/layout/page"
 import { ServiceFinder } from "@/components/booking/service-finder"
 import { OpeningHoursStatus } from "@/components/shared/opening-hours"
@@ -19,6 +20,10 @@ import {
 const { BUSINESS } = STUDIO_DATA
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search): { category?: string; service?: string } => ({
+    category: typeof search.category === "string" ? search.category : undefined,
+    service: typeof search.service === "string" ? search.service : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Contact Imran Hair Studio | Muzaffarpur" },
@@ -33,8 +38,15 @@ export const Route = createFileRoute("/contact")({
 })
 
 function ContactPage() {
+  const { category, service } = Route.useSearch()
+  const initialChoice = menu.find(
+    (row) => row.category.SLUG === category && row.service.NAME === service
+  )
+
   return (
     <StudioPage
+      key={JSON.stringify([category, service])}
+      initialChoice={initialChoice}
       title="Contact us"
       bookingSection={ServiceFinder}
       image="/images/editorial/contact-banner.jpg"
@@ -66,6 +78,8 @@ function ContactPage() {
               </a>
               <a
                 href={whatsapp("I have a question about your services.")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-white"
               >
                 <RiWhatsappLine aria-hidden="true" className="size-5" />

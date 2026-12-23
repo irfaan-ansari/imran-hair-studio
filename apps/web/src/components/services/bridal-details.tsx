@@ -1,4 +1,5 @@
-﻿import { useState } from "react"
+import { Link } from "@tanstack/react-router"
+import { useState } from "react"
 import {
   Accordion,
   AccordionContent,
@@ -25,11 +26,11 @@ const details = [
   ],
   [
     "Eyes and brows",
-    "Bring a close-up of an eye look you like. A fine line of kajal and a softly shaded lid give a different effect from a winged liner. Ask about lashes if you wear them.",
+    "For a softer look, your makeup artist might suggest a fine line of kajal with a little shadow. If you prefer more definition, ask about winged liner or lashes.",
   ],
   [
     "Lips and cheeks",
-    "A swatch of your lehenga or saree helps us compare shades. Bring your usual lipstick if you want a colour you can touch up yourself between functions.",
+    "We can suggest a lip colour and blush to go with your lehenga or saree. If you have a favourite lipstick, we can plan the look around it for easy touch-ups between functions.",
   ],
 ]
 
@@ -40,7 +41,7 @@ const questions = [
   ],
   [
     "Can I try the look before my wedding?",
-    "Send us your wedding date and a photo of the look you have in mind. We can check whether a trial is available and tell you the cost before you decide.",
+    "Share your wedding date and we’ll check whether a trial is available and what it costs. If you’re undecided, your makeup artist can help you narrow down the options.",
   ],
   [
     "Can you come to my venue?",
@@ -52,15 +53,15 @@ const questions = [
   ],
   [
     "How do I confirm my date?",
-    "Choose a service, enter your name and pick a date and start time below. Add your ready-by time in the notes, then send the WhatsApp message. Your slot is booked once the studio confirms it.",
+    "Include the time you need to be ready in the booking notes. Your slot is booked once the studio confirms it.",
   ],
 ]
 
 function TimingPlanner({ select }: { select: (choice: Choice) => void }) {
-  const [look, setLook] = useState(bridalLooks[0]!)
+  const [look, setLook] = useState(bridalLooks[0])
   const [ready, setReady] = useState("18:00")
   const [hour, minute] = ready.split(":").map(Number)
-  const { OPEN, CLOSE } = STUDIO_DATA.BUSINESS.HOURS_BY_DAY[0]!
+  const { OPEN, CLOSE } = STUDIO_DATA.BUSINESS.HOURS_BY_DAY[0]
   const latest = Math.floor(
     (Math.min(hour * 60 + minute, CLOSE * 60) - look.service.MINUTES) / 60
   )
@@ -130,14 +131,16 @@ function TimingPlanner({ select }: { select: (choice: Choice) => void }) {
                 estimate uses hourly start times. Choose an available date and
                 time in the booking form.
               </p>
-              <a
-                href="#appointment"
+              <Link
+                to="."
+                hash="appointment"
+                search={true}
                 onClick={() => select(look)}
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm text-white"
               >
                 Request {look.service.NAME.toLowerCase()}{" "}
                 <RiArrowRightUpLine aria-hidden="true" className="size-4" />
-              </a>
+              </Link>
             </>
           )}
         </div>

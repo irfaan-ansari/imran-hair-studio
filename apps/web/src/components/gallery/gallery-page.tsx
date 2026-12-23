@@ -1,7 +1,6 @@
 import { STUDIO_DATA } from "@/data/studio-data"
 import { RiArrowRightUpLine } from "@workspace/ui/components/icons"
 import { Button } from "@workspace/ui/components/button"
-import { Badge } from "@workspace/ui/components/badge"
 import { useState } from "react"
 import { ServiceDialog } from "./service-dialog"
 import { StudioPage } from "@/components/layout/page"
@@ -27,31 +26,30 @@ export function GalleryPage() {
           aria-label="Style inspiration"
           className="px-2 py-9 md:px-[4.6%] md:py-[5%]"
         >
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <div
               role="group"
               aria-label="Filter gallery"
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-1.5 rounded-3xl bg-[#eeede8] p-1.5 lg:rounded-full"
             >
               {filters.map((name) => (
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   key={name}
                   aria-pressed={filter === name}
                   onClick={() => setFilter(name)}
-                  className="h-auto rounded-full border border-neutral-300 px-4 py-3 text-sm hover:border-neutral-900 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
+                  className="h-10 grow rounded-full px-3 text-neutral-600 hover:bg-white/80 hover:text-primary aria-pressed:bg-primary aria-pressed:text-white aria-pressed:shadow-sm sm:px-5"
                 >
                   {name}
                 </Button>
               ))}
             </div>
-            <Badge
-              variant="secondary"
+            <span
               role="status"
-              className="text-sm text-neutral-600"
+              className="px-2 text-sm text-neutral-600 tabular-nums"
             >
               {visible.length} {visible.length === 1 ? "photo" : "photos"}
-            </Badge>
+            </span>
           </div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-7">
             {visible.map(({ TITLE: title, SRC: src }, index) => {
@@ -63,7 +61,7 @@ export function GalleryPage() {
                         src={src}
                         alt=""
                         loading="lazy"
-                        className="size-full object-cover object-[center_30%] group-hover:brightness-90 motion-safe:transition-[filter]"
+                        className="size-full object-cover object-[center_30%] group-hover:brightness-90 motion-safe:transition-[scale,filter] motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
                       />
                     </span>
                     <span className="mt-3 flex items-center justify-between gap-1 tracking-tight md:text-xl">

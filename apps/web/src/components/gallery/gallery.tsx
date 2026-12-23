@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { STUDIO_DATA } from "@/data/studio-data"
 import { RiArrowRightUpLine } from "@workspace/ui/components/icons"
 import { Button } from "@workspace/ui/components/button"
@@ -54,7 +55,7 @@ export function Gallery() {
                       loading="lazy"
                       alt=""
                       src={src}
-                      className="absolute inset-0 size-full object-cover object-[center_30%]"
+                      className="absolute inset-0 size-full object-cover object-[center_30%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/button:scale-105"
                     />
                     <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-b from-transparent to-black/70 p-[6%] pt-[20%] text-xl tracking-tighter md:text-[clamp(18px,2vw,34px)] [&>span]:text-[.7em]">
                       {label}{" "}
@@ -74,7 +75,7 @@ export function Gallery() {
       </Carousel>
       <Button
         nativeButton={false}
-        render={<a href="/gallery" />}
+        render={<Link to="/gallery" />}
         className="mx-auto mt-7 flex h-12 w-fit px-6"
       >
         View full gallery{" "}

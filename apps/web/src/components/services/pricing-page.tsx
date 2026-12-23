@@ -1,7 +1,8 @@
 import { serviceThumbnail } from "@/components/shared/styles"
 import { STUDIO_DATA } from "@/data/studio-data"
+import { Link } from "@tanstack/react-router"
 import {
-  RiArrowDownLine,
+  RiArrowRightLine,
   RiArrowRightUpLine,
 } from "@workspace/ui/components/icons"
 import { Input } from "@workspace/ui/components/input"
@@ -29,7 +30,7 @@ export function PricingPage() {
       image={STUDIO_DATA.PAGES.PRICING.IMAGE}
       imagePosition="object-[82%_center] md:object-center"
     >
-      {(select) => (
+      {() => (
         <section className="mx-auto max-w-[1160px] py-10 max-md:px-3 md:w-[90.8%]">
           <p className="mb-6 text-sm text-neutral-600">
             {STUDIO_DATA.PRICING.NOTICE}
@@ -72,11 +73,11 @@ export function PricingPage() {
           {rows.map((row) => (
             <article
               key={row.category.SLUG + row.service.NAME}
-              className="group/service grid items-center gap-4 border-t border-neutral-300 py-6 pl-4 last:border-b sm:pl-5 lg:grid-cols-[1fr_auto_auto] lg:gap-7"
+              className="group/service grid items-center gap-4 border-t border-neutral-300 py-6 last:border-b lg:grid-cols-[1fr_auto_auto] lg:gap-7"
             >
               <div className="flex items-start gap-3 sm:items-center sm:gap-5">
                 <img
-                  src={row.service.IMAGE ?? row.category.IMAGE}
+                  src={row.service.IMAGE}
                   alt=""
                   loading="lazy"
                   width={160}
@@ -84,19 +85,20 @@ export function PricingPage() {
                   className={serviceThumbnail}
                 />
                 <div>
-                  <a
+                  <h2 className="mb-1 text-2xl tracking-tighter">
+                    {row.service.NAME}
+                  </h2>
+                  <Link
                     className="text-sm text-[#50604f] hover:underline"
-                    href={"/services/" + row.category.SLUG}
+                    to="/services/$category"
+                    params={{ category: row.category.SLUG }}
                   >
                     {row.category.GOAL}{" "}
                     <RiArrowRightUpLine
                       aria-hidden="true"
                       className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"
                     />
-                  </a>
-                  <h2 className="mt-1 text-2xl tracking-tighter">
-                    {row.service.NAME}
-                  </h2>
+                  </Link>
                   <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-neutral-600">
                     {row.service.DESCRIPTION}
                   </p>
@@ -106,15 +108,23 @@ export function PricingPage() {
               <div className="flex items-center gap-5 text-sm">
                 <Button
                   nativeButton={false}
-                  render={<a href="#appointment" />}
-                  onClick={() => select(row)}
+                  render={
+                    <Link
+                      to="/contact"
+                      search={{
+                        category: row.category.SLUG,
+                        service: row.service.NAME,
+                      }}
+                      hash="appointment"
+                    />
+                  }
                   className="h-11 px-5"
                   aria-label={
                     "Book " + row.service.NAME + " · " + row.category.GOAL
                   }
                 >
                   Book{" "}
-                  <RiArrowDownLine
+                  <RiArrowRightLine
                     aria-hidden="true"
                     className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"
                   />

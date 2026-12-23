@@ -2,7 +2,7 @@ import { STUDIO_DATA } from "@/data/studio-data"
 import { rateLabel, type ChoiceProps } from "@/components/services/catalogue"
 import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
-import { BookingTime } from "./appointment"
+import { BookingTime } from "./booking-time"
 import { motion } from "motion/react"
 import { FieldLabel } from "@workspace/ui/components/field"
 import {
@@ -76,7 +76,7 @@ export function ServiceFinder({ choice, onChoiceChange }: ChoiceProps) {
             animate={{ opacity: 1, scale: 1 }}
             className="aspect-4/5 w-full rounded-2xl object-cover object-[center_30%]"
             loading="lazy"
-            src={service.IMAGE ?? category.IMAGE}
+            src={service.IMAGE}
             alt=""
           />
           <div>

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { Link, createFileRoute } from "@tanstack/react-router"
 import { StudioPage } from "@/components/layout/page"
 import { ServiceFinder } from "@/components/booking/service-finder"
 import {
@@ -45,16 +45,18 @@ function BridalPage() {
             <div>
               <h2 className={heading}>Makeup for your wedding</h2>
               <p className="mt-4 max-w-[54ch] leading-relaxed">
-                Bring a photo of your outfit and jewellery. If you have a
-                favourite lipstick or a reference photo, bring that too. We can
-                work out how much coverage you want and which colours suit the
-                occasion.
+                Tell us what you’re wearing and how you usually do your makeup.
+                Your makeup artist can suggest colours that suit your outfit
+                and jewellery, then help you choose how much coverage feels
+                comfortable.
               </p>
               <div className="my-6 divide-y divide-neutral-300 border-y border-neutral-300">
                 {looks.map((look) => (
-                  <a
+                  <Link
                     key={look.service.NAME}
-                    href="#appointment"
+                    to="."
+                    hash="appointment"
+                    search={true}
                     onClick={() => select(look)}
                     className="group flex items-center justify-between gap-3 py-5"
                   >
@@ -76,12 +78,11 @@ function BridalPage() {
                         className="size-4"
                       />
                     </span>
-                  </a>
+                  </Link>
                 ))}
               </div>
               <p className="text-sm leading-relaxed text-neutral-600">
-                Choose a service to start your request. We confirm the final
-                price and timing on WhatsApp.
+                We confirm the final price and timing on WhatsApp.
               </p>
             </div>
           </section>

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { STUDIO_DATA } from "@/data/studio-data"
 import {
   RiArrowRightUpLine,
@@ -18,7 +19,6 @@ import {
 } from "@workspace/ui/components/carousel"
 import { arrow } from "@/components/shared/styles"
 import { useSlide } from "@/components/shared/use-slide"
-import { StudioHeader } from "@/components/layout/studio-header"
 
 const photos = STUDIO_DATA.HERO.PHOTOS
 
@@ -62,7 +62,7 @@ export function Hero() {
 
   return (
     <Carousel
-      className="relative h-[78svh] min-h-[510px] overflow-hidden bg-neutral-800 text-white md:h-[min(60vw,970px)] md:min-h-0 [&_[data-slot=carousel-content]]:absolute [&_[data-slot=carousel-content]]:inset-0"
+      className="relative h-svh min-h-[700px] overflow-hidden bg-neutral-800 text-white [&_[data-slot=carousel-content]]:absolute [&_[data-slot=carousel-content]]:inset-0"
       aria-label="Studio highlights"
       opts={{
         loop: true,
@@ -89,7 +89,6 @@ export function Hero() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <StudioHeader />
       <h1
         className="pointer-events-none absolute top-[22%] left-[4.6%] text-[min(10vw,max(54px,8svh))] leading-[.98] font-[550] tracking-tighter md:top-[19%] md:text-[min(5.5vw,92px)]"
         aria-label={STUDIO_DATA.HERO.LINES.join(" ")}
@@ -101,26 +100,26 @@ export function Hero() {
         ))}
       </h1>
       <div
-        className="pointer-events-none absolute -bottom-20 left-[6%] text-[min(14vw,235px)] tracking-tighter whitespace-nowrap opacity-45"
+        className="pointer-events-none absolute -bottom-16 left-[6%] text-[min(14vw,235px)] tracking-tighter whitespace-nowrap opacity-45"
         aria-hidden="true"
       >
         {STUDIO_DATA.BUSINESS.NAME}
       </div>
-      <aside className="absolute right-[5%] bottom-[10%] w-60 rounded-2xl bg-neutral-800/60 p-3 backdrop-blur-lg max-md:text-xs md:bottom-[7%]">
-        <a href="#studio" className="flex items-center gap-2.5">
+      <aside className="absolute right-[5%] bottom-[10%] grid w-72 max-w-[90%] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-2xl bg-neutral-800/60 p-4 text-base backdrop-blur-lg md:bottom-[7%] md:w-80 md:text-xl">
+        <Link to="." hash="studio" search={true} className="contents">
           <img
-            className="h-20 w-14 rounded-lg object-cover object-[35%_center]"
+            className="row-span-2 h-24 rounded-lg object-cover object-[35%_center] md:h-28"
             src={STUDIO_DATA.BUSINESS.INTERIOR}
             alt=""
           />
-          Visit the
-          <br />
-          studio{" "}
-          <RiArrowRightUpLine
-            aria-hidden="true"
-            className="inline-block size-4 shrink-0 align-text-bottom"
-          />
-        </a>
+          <span className="flex items-center gap-1 whitespace-nowrap">
+            Visit the studio
+            <RiArrowRightUpLine
+              aria-hidden="true"
+              className="size-5 shrink-0"
+            />
+          </span>
+        </Link>
         <div className="flex justify-end gap-1">
           <CarouselPrevious className={arrow} aria-label="Previous image" />
           <CarouselNext className={arrow} aria-label="Next image" />

@@ -44,7 +44,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className="scroll-pb-24 motion-safe:scroll-smooth md:scroll-pb-0"
+      className="scroll-pt-[var(--header-height)] scroll-pb-24 [--header-height:4.75rem] motion-safe:scroll-smooth md:scroll-pb-0 lg:[--header-height:calc(2.75rem+3vw)]"
     >
       <head>
         <HeadContent />

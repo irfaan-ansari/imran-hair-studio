@@ -1,9 +1,9 @@
+import { Link } from "@tanstack/react-router"
 import { STUDIO_DATA } from "@/data/studio-data"
 import {
   RiArrowLeftLine,
   RiArrowRightUpLine,
 } from "@workspace/ui/components/icons"
-import { StudioHeader } from "@/components/layout/studio-header"
 import { maps, phoneLink, address } from "@/lib/studio-links"
 import type { ReactNode } from "react"
 
@@ -22,17 +22,16 @@ export function LegalPage({
 }) {
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-neutral-900 text-white">
+      <div className="relative isolate overflow-hidden bg-neutral-900 pt-[var(--header-height)] text-white">
         <div className="absolute inset-0 -z-10" style={{ background }} />
-        <StudioHeader />
         <div className="px-[4.6%] pt-24 pb-10 md:pt-[10%]">
-          <a href="/" className="inline-flex gap-2 text-sm hover:underline">
+          <Link to="/" className="inline-flex gap-2 text-sm hover:underline">
             <RiArrowLeftLine
               aria-hidden="true"
               className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"
             />
             Home
-          </a>
+          </Link>
           <h1 className="mt-5 text-5xl tracking-[-.065em] md:text-7xl">
             {title}
           </h1>
@@ -49,12 +48,12 @@ export function LegalPage({
           aria-label="Legal pages"
           className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-neutral-300 pt-6 text-sm"
         >
-          <a href="/terms" className="underline-offset-4 hover:underline">
+          <Link to="/terms" className="underline-offset-4 hover:underline">
             Terms and conditions
-          </a>
-          <a href="/privacy" className="underline-offset-4 hover:underline">
+          </Link>
+          <Link to="/privacy" className="underline-offset-4 hover:underline">
             Privacy policy
-          </a>
+          </Link>
         </nav>
       </main>
     </>
@@ -83,8 +82,7 @@ function LegalContact() {
     <LegalSection title="Questions?">
       <p>
         For anything about these terms or your personal information, contact{" "}
-        {STUDIO_DATA.BUSINESS.NAME} at {address},{" "}
-        {STUDIO_DATA.BUSINESS.REGION}.
+        {STUDIO_DATA.BUSINESS.NAME} at {address}, {STUDIO_DATA.BUSINESS.REGION}.
       </p>
       <p className="flex flex-wrap gap-x-5 gap-y-1">
         <a href={phoneLink} className="underline underline-offset-4">

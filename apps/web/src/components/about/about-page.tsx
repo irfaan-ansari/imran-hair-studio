@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { WhyChooseUs } from "./why-choose-us"
 import {
   Comparison,
@@ -48,7 +49,7 @@ const stories = [
 
 function ClientStories() {
   const { index, setApi } = useSlide()
-  const story = stories[index]!
+  const story = stories[index]
   return (
     <section
       id="stories"
@@ -166,16 +167,16 @@ export function AboutPage() {
               {STUDIO_DATA.ARTIST.CREDENTIALS && (
                 <p className={copy}>{STUDIO_DATA.ARTIST.CREDENTIALS}</p>
               )}
-              <a
+              <Link
                 className="mt-6 inline-block underline underline-offset-4"
-                href="/pricing"
+                to="/pricing"
               >
                 View services and prices{" "}
                 <RiArrowRightUpLine
                   aria-hidden="true"
                   className="inline-block size-[1.1em] shrink-0 align-[-0.15em]"
                 />
-              </a>
+              </Link>
             </div>
           </section>
           <ClientStories />

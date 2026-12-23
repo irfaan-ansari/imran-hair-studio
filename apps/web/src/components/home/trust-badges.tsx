@@ -1,3 +1,4 @@
+import { StudioLink } from "@/components/shared/studio-link"
 import { STUDIO_DATA } from "@/data/studio-data"
 import { phoneLink } from "@/lib/studio-links"
 import {
@@ -28,10 +29,10 @@ export function TrustBadges() {
   return (
     <nav
       aria-label="Studio and booking information"
-      className="mx-[var(--page-inset)] mt-3 grid grid-cols-2 gap-y-5 rounded-2xl bg-[#203d35] text-[#fbf8ef] px-2 py-5 md:mt-6 lg:grid-cols-4 lg:py-7"
+      className="mx-[var(--page-inset)] mt-3 grid grid-cols-2 gap-y-5 rounded-2xl bg-[#203d35] px-2 py-5 text-[#fbf8ef] md:mt-6 lg:grid-cols-4 lg:py-7"
     >
       {badges.map(({ title, detail, href, icon: Icon }) => (
-        <a
+        <StudioLink
           key={href}
           href={href}
           className="group flex flex-col items-center justify-center gap-2 px-1 text-center even:border-l even:border-white/15 sm:flex-row sm:gap-3 sm:text-left lg:not-first:border-l lg:not-first:border-white/15"
@@ -50,7 +51,7 @@ export function TrustBadges() {
               {detail}
             </span>
           </span>
-        </a>
+        </StudioLink>
       ))}
     </nav>
   )

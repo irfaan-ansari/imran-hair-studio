@@ -78,7 +78,9 @@ function PhotoCarousel({ photos, startIndex }: GalleryProps) {
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 bg-linear-to-t from-black/90 via-black/65 to-transparent px-[4.6%] pt-20 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-white md:pb-10">
         <div aria-live="polite" aria-atomic="true">
-          <DialogTitle className="text-3xl tracking-tight md:text-4xl">{TITLE}</DialogTitle>
+          <DialogTitle className="text-3xl tracking-tight md:text-4xl">
+            {TITLE}
+          </DialogTitle>
           <DialogDescription className="mt-1 text-white/90">
             {GROUP} &middot;{" "}
             {SRC.includes("/editorial/")
@@ -88,7 +90,9 @@ function PhotoCarousel({ photos, startIndex }: GalleryProps) {
         </div>
         <Button
           nativeButton={false}
-          render={<a href={book(TITLE)} />}
+          render={
+            <a href={book(TITLE)} target="_blank" rel="noopener noreferrer" />
+          }
           className="pointer-events-auto h-11 rounded-lg bg-[#f8f7f4] px-5 text-[#222222] hover:bg-white"
         >
           Book on WhatsApp{" "}
