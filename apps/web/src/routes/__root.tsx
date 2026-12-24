@@ -7,6 +7,10 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
+        name: "google-site-verification",
+        content: "AW2S-XIz3EHB2aEc_goVb8pfQWlfgrkyNPHxXoOayIY",
+      },
+      {
         name: "theme-color",
         content: "#f3f3f2",
       },
